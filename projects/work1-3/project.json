@@ -1,0 +1,132 @@
+{
+  "bg": "#121214",
+  "gap": 17,
+  "width": 1400,
+  "full": false,
+  "pad": 0,
+  "vpad": 0,
+  "title": "",
+  "desc": "",
+  "guides": false,
+  "vp": "fit",
+  "webp": true,
+  "q": 85,
+  "maxw": 2800,
+  "cgap": 24,
+  "rowMode": "height",
+  "rowAlign": "center",
+  "stackM": false,
+  "tile": {
+    "blob": {},
+    "type": "image/png",
+    "w": 347,
+    "h": 347
+  },
+  "tileScale": 45,
+  "edAuto": false,
+  "groups": [],
+  "items": [
+    {
+      "type": "image",
+      "file": "media/01-sprk_default_preset_name_custom-23.webp",
+      "original": "SPRK_default_preset_name_custom – 23.png",
+      "width": 1440,
+      "height": 1059,
+      "gapBelow": 17
+    },
+    {
+      "type": "text",
+      "title": "Over View",
+      "gapBelow": 60
+    },
+    {
+      "type": "archive",
+      "title": "마켓 스크린샷",
+      "cards": [
+        {
+          "file": "media/archive1-01.webp",
+          "title": "",
+          "chips": []
+        },
+        {
+          "file": "media/archive1-02.webp",
+          "title": "",
+          "chips": []
+        },
+        {
+          "file": "media/archive1-03.webp",
+          "title": "",
+          "chips": []
+        },
+        {
+          "file": "media/archive1-04.webp",
+          "title": "",
+          "chips": []
+        },
+        {
+          "file": "media/archive1-05.webp",
+          "title": "",
+          "chips": []
+        },
+        {
+          "file": "media/archive1-06.webp",
+          "title": "",
+          "chips": []
+        }
+      ],
+      "gapBelow": 17
+    },
+    {
+      "type": "archive",
+      "title": "영상",
+      "cards": [
+        {
+          "file": "media/archive2-01.mp4",
+          "title": "프로모션 비디오",
+          "chips": []
+        },
+        {
+          "file": "media/archive2-02.mp4",
+          "title": "인트로",
+          "chips": []
+        },
+        {
+          "file": "media/archive2-03.mp4",
+          "title": "바이럴 Ads",
+          "chips": []
+        }
+      ],
+      "gapBelow": 17
+    },
+    {
+      "type": "archive",
+      "title": "앱아이콘 A/B",
+      "cards": [
+        {
+          "file": "media/archive3-01.webp",
+          "title": "",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-02.webp",
+          "title": "",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-03.webp",
+          "title": "Legacy",
+          "chips": []
+        }
+      ],
+      "gapBelow": 17
+    },
+    {
+      "type": "image",
+      "file": "media/02-footer.webp",
+      "original": "Footer.png",
+      "width": 1440,
+      "height": 557,
+      "gapBelow": null
+    }
+  ]
+}

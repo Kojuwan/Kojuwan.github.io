@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project</title>
+<style>
+html,body{margin:0;background:#000000}
+.page{padding:45px 17px;color:#f4f4f4;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.col{max-width:1400px;margin:0 auto}
+.col img,.col video{display:block;width:100%;height:auto}
+.row{display:flex;gap:18px;align-items:center;justify-content:center}.row>*{min-width:0;width:0!important;height:auto}
+.hd{margin-bottom:0px}.hd h1{margin:0;font-size:clamp(28px,4vw,48px);line-height:1.1}.hd p{margin:12px 0 0;opacity:.75;font-size:17px;line-height:1.6}
+@media(max-width:600px){.page{padding:23px 9px}}
+</style>
+</head>
+<body>
+<main class="page"><div class="col">
+<img src="media/01-1.webp" alt="1" width="1400" height="5166" fetchpriority="high" decoding="async">
+<div class="row" style="margin-top:0px">
+  <video data-src="media/02-2.mp4" poster="media/02-2-poster.webp" width="450" height="800" muted loop playsinline preload="none" style="flex:0.5625 1 0;aspect-ratio:450/800"></video>
+  <img src="media/03-2-2.webp" alt="2-2" width="720" height="804" style="flex:0.8955 1 0;aspect-ratio:720/804" decoding="async">
+</div>
+<div class="blank" aria-hidden="true" style="height:100px;background:#000000;margin-top:0px"></div>
+<div class="blank" aria-hidden="true" style="height:100px;background:#000000;margin-top:0px"></div>
+<img src="media/04-3.webp" alt="3" width="1400" height="146" style="margin-top:0px" loading="lazy" decoding="async">
+<div class="row" style="margin-top:0px">
+  <video data-src="media/05-3-1.mp4" poster="media/05-3-1-poster.webp" width="450" height="800" muted loop playsinline preload="none" style="flex:0.5625 1 0;aspect-ratio:450/800"></video>
+  <img src="media/06-3-2.webp" alt="3-2" width="720" height="804" style="flex:0.8955 1 0;aspect-ratio:720/804" loading="lazy" decoding="async">
+</div>
+<div class="blank" aria-hidden="true" style="height:100px;background:#000000;margin-top:0px"></div>
+<img src="media/07-4.webp" alt="4" width="1400" height="146" style="margin-top:0px" loading="lazy" decoding="async">
+<div class="row" style="margin-top:0px">
+  <video data-src="media/08-4-1.mp4" poster="media/08-4-1-poster.webp" width="450" height="800" muted loop playsinline preload="none" style="flex:0.5625 1 0;aspect-ratio:450/800"></video>
+  <img src="media/09-4-2.webp" alt="4-2" width="720" height="804" style="flex:0.8955 1 0;aspect-ratio:720/804" loading="lazy" decoding="async">
+</div>
+<div class="row" style="margin-top:0px">
+  <video data-src="media/10-4-3.mp4" poster="media/10-4-3-poster.webp" width="450" height="800" muted loop playsinline preload="none" style="flex:0.5625 1 0;aspect-ratio:450/800"></video>
+  <video data-src="media/11-4-4.mp4" poster="media/11-4-4-poster.webp" width="450" height="800" muted loop playsinline preload="none" style="flex:0.5625 1 0;aspect-ratio:450/800"></video>
+</div>
+<div class="blank" aria-hidden="true" style="height:100px;background:#000000;margin-top:0px"></div>
+<img src="media/12-5.webp" alt="5" width="1400" height="146" style="margin-top:0px" loading="lazy" decoding="async">
+<div class="row" style="margin-top:0px">
+  <video data-src="media/13-5-1.mp4" poster="media/13-5-1-poster.webp" width="450" height="800" muted loop playsinline preload="none" style="flex:0.5625 1 0;aspect-ratio:450/800"></video>
+  <img src="media/14-5-2.webp" alt="5-2" width="720" height="804" style="flex:0.8955 1 0;aspect-ratio:720/804" loading="lazy" decoding="async">
+</div>
+<div class="blank" aria-hidden="true" style="height:100px;background:#000000;margin-top:0px"></div>
+<img src="media/15-6.webp" alt="6" width="1400" height="146" style="margin-top:0px" loading="lazy" decoding="async">
+<div class="row" style="margin-top:0px">
+  <video data-src="media/16-6-1.mp4" poster="media/16-6-1-poster.webp" width="450" height="800" muted loop playsinline preload="none" style="flex:0.5625 1 0;aspect-ratio:450/800"></video>
+  <img src="media/17-6-2.webp" alt="6-2" width="720" height="804" style="flex:0.8955 1 0;aspect-ratio:720/804" loading="lazy" decoding="async">
+</div>
+<img src="media/18-7.webp" alt="7" width="1400" height="782" style="margin-top:0px" loading="lazy" decoding="async">
+</div></main>
+<script>
+/* 영상은 화면 근처에 오면 받아서 재생하고, 멀어지면 멈춰요 */
+(function(){
+  var vs=[].slice.call(document.querySelectorAll('video[data-src]'));
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(v){if(!v.getAttribute('src'))v.setAttribute('src',v.dataset.src)}
+  function play(v){load(v);if(calm){v.controls=true;return}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if(!('IntersectionObserver' in window)){vs.forEach(play);return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting)play(e.target);else if(e.target.getAttribute('src'))e.target.pause();
+  })},{rootMargin:'400px 0px'});
+  vs.forEach(function(v){io.observe(v)});
+})();
+</script>
+</body>
+</html>

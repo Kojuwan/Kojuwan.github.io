@@ -1,0 +1,154 @@
+{
+  "bg": "#121214",
+  "gap": 17,
+  "width": 1400,
+  "full": false,
+  "pad": 0,
+  "vpad": 0,
+  "title": "",
+  "desc": "",
+  "guides": false,
+  "vp": "fit",
+  "webp": true,
+  "q": 85,
+  "maxw": 2800,
+  "cgap": 24,
+  "rowMode": "height",
+  "rowAlign": "center",
+  "stackM": false,
+  "tile": {
+    "blob": {},
+    "type": "image/png",
+    "w": 347,
+    "h": 347
+  },
+  "tileScale": 45,
+  "edAuto": false,
+  "groups": [],
+  "items": [
+    {
+      "type": "image",
+      "file": "media/01-sprk_default_preset_name_custom-19.webp",
+      "original": "SPRK_default_preset_name_custom – 19.png",
+      "width": 1440,
+      "height": 1059,
+      "gapBelow": 17
+    },
+    {
+      "type": "text",
+      "title": "Over View",
+      "gapBelow": 60
+    },
+    {
+      "type": "stage",
+      "tabs": [
+        "Before",
+        "Now"
+      ],
+      "points": 4,
+      "gapBelow": 20
+    },
+    {
+      "type": "text",
+      "title": "",
+      "gapBelow": 90
+    },
+    {
+      "type": "text",
+      "title": "타입 로컬라이징",
+      "gapBelow": 0
+    },
+    {
+      "type": "image",
+      "file": "media/02-sprk_default_preset_name_custom-22.webp",
+      "original": "SPRK_default_preset_name_custom – 22.png",
+      "width": 1440,
+      "height": 950,
+      "gapBelow": 190
+    },
+    {
+      "type": "text",
+      "title": "아웃게임 로비",
+      "gapBelow": 0
+    },
+    {
+      "type": "image",
+      "file": "media/03-sprk_default_preset_name_custom-21.webp",
+      "original": "SPRK_default_preset_name_custom – 21.png",
+      "width": 1440,
+      "height": 1159,
+      "gapBelow": 17
+    },
+    {
+      "type": "text",
+      "title": "",
+      "gapBelow": 180
+    },
+    {
+      "type": "stage",
+      "tabs": [
+        "Before",
+        "Now"
+      ],
+      "points": 6,
+      "gapBelow": 80
+    },
+    {
+      "type": "stage",
+      "tabs": [
+        "Before",
+        "Now"
+      ],
+      "points": 0,
+      "gapBelow": 17
+    },
+    {
+      "type": "scroll",
+      "images": [
+        {
+          "file": "media/scroll1-01.webp",
+          "caption": "버스트 연출"
+        },
+        {
+          "file": "media/scroll1-02.webp",
+          "caption": "클리어 연출"
+        },
+        {
+          "file": "media/scroll1-03.webp",
+          "caption": "액션 기어 효과발동"
+        },
+        {
+          "file": "media/scroll1-04.webp",
+          "caption": "서포트 기어 효과발동"
+        }
+      ],
+      "gapBelow": 100
+    },
+    {
+      "type": "stage",
+      "tabs": [
+        "Before",
+        "Now"
+      ],
+      "points": 6,
+      "gapBelow": 17
+    },
+    {
+      "type": "stage",
+      "tabs": [
+        "Before",
+        "Now"
+      ],
+      "points": 5,
+      "gapBelow": 17
+    },
+    {
+      "type": "image",
+      "file": "media/04-footer.webp",
+      "original": "Footer.png",
+      "width": 1440,
+      "height": 557,
+      "gapBelow": null
+    }
+  ]
+}

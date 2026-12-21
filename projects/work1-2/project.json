@@ -1,0 +1,597 @@
+{
+  "bg": "#121214",
+  "gap": 17,
+  "width": 1400,
+  "full": false,
+  "pad": 0,
+  "vpad": 0,
+  "title": "",
+  "desc": "",
+  "guides": false,
+  "vp": "fit",
+  "webp": true,
+  "q": 85,
+  "maxw": 2800,
+  "cgap": 24,
+  "rowMode": "height",
+  "rowAlign": "center",
+  "stackM": false,
+  "tile": {
+    "blob": {},
+    "type": "image/png",
+    "w": 347,
+    "h": 347
+  },
+  "tileScale": 45,
+  "edAuto": false,
+  "groups": [
+    {
+      "id": "ohqof32f",
+      "name": "로비",
+      "ix": "adkqivt5",
+      "ars": [
+        "vd51xkdk",
+        "gjxgky2h",
+        "mj11wmm9",
+        "gallcg4i"
+      ],
+      "rows": 3,
+      "fade": 400,
+      "btn": "더보기",
+      "btnLess": "접기",
+      "bfs": 16,
+      "bfont": "",
+      "bw": 500,
+      "bbg": "#2d3543",
+      "bc": "#d4d4d4",
+      "br": 10,
+      "bpx": 19,
+      "bpy": 10,
+      "bgap": 0,
+      "bbw": 0,
+      "bbc": "#cccccc",
+      "prev": true
+    },
+    {
+      "id": "9bu3c37q",
+      "name": "버스터즈",
+      "ix": "6as6p4iv",
+      "ars": [
+        "600v95sq"
+      ],
+      "rows": 2,
+      "fade": 180,
+      "btn": "Load More",
+      "btnLess": "접기",
+      "bfs": 16,
+      "bfont": "",
+      "bw": 500,
+      "bbg": "#e9e9e9",
+      "bc": "#4a4a4a",
+      "br": 10,
+      "bpx": 16,
+      "bpy": 10,
+      "bgap": 32,
+      "bbw": 0,
+      "bbc": "#cccccc",
+      "prev": false
+    },
+    {
+      "id": "jptvderd",
+      "name": "상점",
+      "ix": "nls9whye",
+      "ars": [
+        "oasf5i9a"
+      ],
+      "rows": 2,
+      "fade": 180,
+      "btn": "Load More",
+      "btnLess": "접기",
+      "bfs": 16,
+      "bfont": "",
+      "bw": 500,
+      "bbg": "#e9e9e9",
+      "bc": "#4a4a4a",
+      "br": 10,
+      "bpx": 16,
+      "bpy": 10,
+      "bgap": 32,
+      "bbw": 0,
+      "bbc": "#cccccc",
+      "prev": true
+    },
+    {
+      "id": "j5wk2sjx",
+      "name": "기어",
+      "ix": "sn7um95b",
+      "ars": [
+        "1fg73dal",
+        "k8iqnvfa"
+      ],
+      "rows": 2,
+      "fade": 180,
+      "btn": "Load More",
+      "btnLess": "접기",
+      "bfs": 16,
+      "bfont": "",
+      "bw": 500,
+      "bbg": "#e9e9e9",
+      "bc": "#4a4a4a",
+      "br": 10,
+      "bpx": 16,
+      "bpy": 10,
+      "bgap": 32,
+      "bbw": 0,
+      "bbc": "#cccccc",
+      "prev": true
+    }
+  ],
+  "items": [
+    {
+      "type": "image",
+      "file": "media/01-outgame_header.webp",
+      "original": "Outgame_Header.png",
+      "width": 1440,
+      "height": 1059,
+      "gapBelow": 17
+    },
+    {
+      "type": "text",
+      "title": "Over View",
+      "gapBelow": 80
+    },
+    {
+      "type": "index",
+      "title": "로비",
+      "image": "media/index1.webp",
+      "shortcuts": [
+        {
+          "label": "메인 플레이",
+          "target": "vd51xkdk"
+        },
+        {
+          "label": "이벤트 및 BM",
+          "target": "gallcg4i"
+        },
+        {
+          "label": "시스템 메뉴",
+          "target": "mj11wmm9"
+        },
+        {
+          "label": "특수 플레이",
+          "target": "gjxgky2h"
+        }
+      ],
+      "gapBelow": 17
+    },
+    {
+      "type": "archive",
+      "title": "메인 플레이",
+      "cards": [
+        {
+          "file": "media/archive1-01.mp4",
+          "title": "챕터 입장",
+          "chips": []
+        },
+        {
+          "file": "media/archive1-02.webp",
+          "title": "전투 준비",
+          "chips": []
+        },
+        {
+          "file": "media/archive1-03.webp",
+          "title": "기어 교체",
+          "chips": [
+            "기어 공용 모듈"
+          ]
+        },
+        {
+          "file": "media/archive1-04.webp",
+          "title": "캐릭터 교체",
+          "chips": []
+        }
+      ],
+      "gapBelow": 0
+    },
+    {
+      "type": "archive",
+      "title": "특수 모드",
+      "cards": [
+        {
+          "file": "media/archive2-01.webp",
+          "title": "모드 선택창",
+          "chips": []
+        },
+        {
+          "file": "media/archive2-02.webp",
+          "title": "타워랭킹전 로비",
+          "chips": [
+            "타워랭킹전"
+          ]
+        },
+        {
+          "file": "media/archive2-03.webp",
+          "title": "랭킹 팝업",
+          "chips": [
+            "타워랭킹전"
+          ]
+        },
+        {
+          "file": "media/archive2-04.webp",
+          "title": "교환소 팝업",
+          "chips": [
+            "타워랭킹전"
+          ]
+        },
+        {
+          "file": "media/archive2-05.mp4",
+          "title": "순위변동",
+          "chips": [
+            "타워랭킹전"
+          ]
+        },
+        {
+          "file": "media/archive2-06.mp4",
+          "title": "지난시즌 랭킹 및 보상",
+          "chips": [
+            "타워랭킹전"
+          ]
+        },
+        {
+          "file": "media/archive2-07.webp",
+          "title": "돌파작전 로비",
+          "chips": [
+            "돌파작전"
+          ]
+        },
+        {
+          "file": "media/archive2-08.mp4",
+          "title": "캐릭터 파티 구성",
+          "chips": [
+            "돌파작전"
+          ]
+        },
+        {
+          "file": "media/archive2-09.webp",
+          "title": "캐릭터 정보",
+          "chips": [
+            "돌파작전"
+          ]
+        },
+        {
+          "file": "media/archive2-10.webp",
+          "title": "소탕",
+          "chips": [
+            "돌파작전"
+          ]
+        },
+        {
+          "file": "media/archive2-11.webp",
+          "title": "클리어 보상",
+          "chips": [
+            "돌파작전"
+          ]
+        },
+        {
+          "file": "media/archive2-12.webp",
+          "title": "보급고 습격 로비",
+          "chips": [
+            "보급고 습격"
+          ]
+        },
+        {
+          "file": "media/archive2-13.webp",
+          "title": "오늘의 기어",
+          "chips": [
+            "보급고 습격",
+            "기어 공용 모듈"
+          ]
+        }
+      ],
+      "gapBelow": 0
+    },
+    {
+      "type": "archive",
+      "title": "시스템 메뉴",
+      "cards": [
+        {
+          "file": "media/archive3-01.mp4",
+          "title": "메뉴 확장",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-02.webp",
+          "title": "우편함",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-03.webp",
+          "title": "공지사항",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-04.webp",
+          "title": "도움말",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-05.webp",
+          "title": "설정",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-06.webp",
+          "title": "업적",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-07.webp",
+          "title": "퀘스트",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-08.webp",
+          "title": "아이템 설명",
+          "chips": [
+            "공용"
+          ]
+        },
+        {
+          "file": "media/archive3-09.webp",
+          "title": "시스템 메세지",
+          "chips": [
+            "공용"
+          ]
+        },
+        {
+          "file": "media/archive3-10.mp4",
+          "title": "방치 보상",
+          "chips": []
+        },
+        {
+          "file": "media/archive3-11.webp",
+          "title": "방치 보상",
+          "chips": []
+        }
+      ],
+      "gapBelow": 0
+    },
+    {
+      "type": "archive",
+      "title": "이벤트 및 BM",
+      "cards": [
+        {
+          "file": "media/archive4-01.mp4",
+          "title": "초보자이벤트",
+          "chips": []
+        },
+        {
+          "file": "media/archive4-02.webp",
+          "title": "초보자이벤트",
+          "chips": []
+        },
+        {
+          "file": "media/archive4-03.webp",
+          "title": "광고제거",
+          "chips": []
+        },
+        {
+          "file": "media/archive4-04.webp",
+          "title": "레벨패스",
+          "chips": []
+        },
+        {
+          "file": "media/archive4-05.webp",
+          "title": "방치보상 확장",
+          "chips": []
+        },
+        {
+          "file": "media/archive4-06.webp",
+          "title": "상품 숏컷 팝업",
+          "chips": [
+            "상점 공용 모듈"
+          ]
+        },
+        {
+          "file": "media/archive4-07.webp",
+          "title": "상점 패키지",
+          "chips": [
+            "상점 공용 모듈"
+          ]
+        },
+        {
+          "file": "media/archive4-08.webp",
+          "title": "월정액",
+          "chips": []
+        }
+      ],
+      "gapBelow": 50
+    },
+    {
+      "type": "index",
+      "title": "버스터즈",
+      "image": "media/index2.webp",
+      "shortcuts": [
+        {
+          "label": "캐릭터 정보",
+          "target": "600v95sq"
+        },
+        {
+          "label": "캐릭터 목록",
+          "target": "600v95sq"
+        }
+      ],
+      "gapBelow": 17
+    },
+    {
+      "type": "archive",
+      "title": "버스터즈 상세",
+      "cards": [
+        {
+          "file": "media/archive5-01.mp4",
+          "title": "레벨업, 잠재력 해방",
+          "chips": [
+            "성장"
+          ]
+        },
+        {
+          "file": "media/archive5-02.webp",
+          "title": "능력치 정보",
+          "chips": [
+            "성장"
+          ]
+        },
+        {
+          "file": "media/archive5-03.webp",
+          "title": "잠재력 정보",
+          "chips": [
+            "성장"
+          ]
+        },
+        {
+          "file": "media/archive5-04.webp",
+          "title": "초기화",
+          "chips": [
+            "성장"
+          ]
+        },
+        {
+          "file": "media/archive5-05.webp",
+          "title": "기어 설명 팝업",
+          "chips": [
+            "기어 공용 모듈"
+          ]
+        },
+        {
+          "file": "media/archive5-06.webp",
+          "title": "잠재력 정보 툴팁",
+          "chips": []
+        },
+        {
+          "file": "media/archive5-07.webp",
+          "title": "마스터 레벨 팝업",
+          "chips": []
+        }
+      ],
+      "gapBelow": 0
+    },
+    {
+      "type": "index",
+      "title": "기어",
+      "image": "media/index3.webp",
+      "shortcuts": [],
+      "gapBelow": 17
+    },
+    {
+      "type": "archive",
+      "title": "액션 기어",
+      "cards": [
+        {
+          "file": "media/index3.webp",
+          "title": "기어 관리",
+          "chips": []
+        },
+        {
+          "file": "media/archive6-02.webp",
+          "title": "기어 레벨업",
+          "chips": []
+        },
+        {
+          "file": "media/archive6-03.webp",
+          "title": "기어 해금",
+          "chips": []
+        }
+      ],
+      "gapBelow": 0
+    },
+    {
+      "type": "archive",
+      "title": "서포트 기어",
+      "cards": [
+        {
+          "file": "media/archive7-01.webp",
+          "title": "서포트기어",
+          "chips": []
+        },
+        {
+          "file": "media/archive7-02.webp",
+          "title": "서포트기어 설명",
+          "chips": []
+        }
+      ],
+      "gapBelow": 100
+    },
+    {
+      "type": "index",
+      "title": "상점",
+      "image": "media/index4.webp",
+      "shortcuts": [],
+      "gapBelow": 17
+    },
+    {
+      "type": "archive",
+      "title": "뽑기",
+      "cards": [
+        {
+          "file": "media/archive8-01.mp4",
+          "title": "스페셜 뽑기",
+          "chips": []
+        },
+        {
+          "file": "media/archive8-02.mp4",
+          "title": "일반 뽑기",
+          "chips": []
+        },
+        {
+          "file": "media/archive8-03.webp",
+          "title": "확률정보",
+          "chips": []
+        }
+      ],
+      "gapBelow": 0
+    },
+    {
+      "type": "archive",
+      "title": "패키지 및 구매 상품",
+      "cards": [
+        {
+          "file": "media/archive9-01.webp",
+          "title": "스페셜패키지",
+          "chips": [
+            "상점 공용 모듈"
+          ]
+        },
+        {
+          "file": "media/index4.webp",
+          "title": "챕터패키지",
+          "chips": [
+            "상점 공용 모듈"
+          ]
+        },
+        {
+          "file": "media/archive9-03.webp",
+          "title": "상품 (1)",
+          "chips": [
+            "상점 공용 모듈"
+          ]
+        },
+        {
+          "file": "media/archive9-04.webp",
+          "title": "상품 (2)",
+          "chips": [
+            "상점 공용 모듈"
+          ]
+        }
+      ],
+      "gapBelow": 0
+    },
+    {
+      "type": "image",
+      "file": "media/02-footer.webp",
+      "original": "Footer.png",
+      "width": 1440,
+      "height": 557,
+      "gapBelow": null
+    }
+  ]
+}

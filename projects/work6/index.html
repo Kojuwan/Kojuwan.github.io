@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project</title>
+<style>
+html,body{margin:0;background:#000000}
+.page{padding:45px 15px;color:#f4f4f4;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.col{max-width:1400px;margin:0 auto}
+.col img,.col video{display:block;width:100%;height:auto}
+.hd{margin-bottom:0px}.hd h1{margin:0;font-size:clamp(28px,4vw,48px);line-height:1.1}.hd p{margin:12px 0 0;opacity:.75;font-size:17px;line-height:1.6}
+@media(max-width:600px){.page{padding:23px 8px}}
+</style>
+</head>
+<body>
+<main class="page"><div class="col">
+<img src="media/01-1.webp" alt="1" width="1400" height="7108" fetchpriority="high" decoding="async">
+<img src="media/02-2.webp" alt="2" width="1400" height="781" style="margin-top:0px" decoding="async">
+<video data-src="media/03-3.mp4" poster="media/03-3-poster.webp" width="1400" height="506" muted loop playsinline preload="none" style="margin-top:0px"></video>
+<img src="media/04-4.webp" alt="4" width="1400" height="538" style="margin-top:0px" loading="lazy" decoding="async">
+<video data-src="media/05-5.mp4" poster="media/05-5-poster.webp" width="1400" height="1000" muted loop playsinline preload="none" style="margin-top:0px"></video>
+<img src="media/06-6.webp" alt="6" width="1400" height="502" style="margin-top:0px" loading="lazy" decoding="async">
+<img src="media/07-7.webp" alt="7" width="1400" height="2016" style="margin-top:0px" loading="lazy" decoding="async">
+<img src="media/08-7-1.webp" alt="7-1" width="1200" height="293" style="margin-top:0px" loading="lazy" decoding="async">
+<video data-src="media/09-8.mp4" poster="media/09-8-poster.webp" width="1400" height="984" muted loop playsinline preload="none" style="margin-top:0px"></video>
+<img src="media/10-8-2.webp" alt="8-2" width="1200" height="430" style="margin-top:0px" loading="lazy" decoding="async">
+<img src="media/11-9.webp" alt="9" width="1400" height="1169" style="margin-top:0px" loading="lazy" decoding="async">
+<video data-src="media/12-10.mp4" poster="media/12-10-poster.webp" width="1400" height="420" muted loop playsinline preload="none" style="margin-top:0px"></video>
+<img src="media/13-11.webp" alt="11" width="1400" height="502" style="margin-top:0px" loading="lazy" decoding="async">
+<img src="media/14-12.webp" alt="12" width="1400" height="4531" style="margin-top:0px" loading="lazy" decoding="async">
+<img src="media/15-13.webp" alt="13" width="1400" height="3170" style="margin-top:0px" loading="lazy" decoding="async">
+</div></main>
+<script>
+/* 영상은 화면 근처에 오면 받아서 재생하고, 멀어지면 멈춰요 */
+(function(){
+  var vs=[].slice.call(document.querySelectorAll('video[data-src]'));
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function load(v){if(!v.getAttribute('src'))v.setAttribute('src',v.dataset.src)}
+  function play(v){load(v);if(calm){v.controls=true;return}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if(!('IntersectionObserver' in window)){vs.forEach(play);return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(e.isIntersecting)play(e.target);else if(e.target.getAttribute('src'))e.target.pause();
+  })},{rootMargin:'400px 0px'});
+  vs.forEach(function(v){io.observe(v)});
+})();
+</script>
+</body>
+</html>

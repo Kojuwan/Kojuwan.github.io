@@ -1,0 +1,49 @@
+{
+  "bg": "#121214",
+  "gap": 0,
+  "width": 1400,
+  "full": false,
+  "pad": 18,
+  "vpad": 45,
+  "title": "",
+  "desc": "",
+  "guides": false,
+  "vp": "fit",
+  "webp": true,
+  "q": 85,
+  "maxw": 2800,
+  "items": [
+    {
+      "type": "image",
+      "file": "media/01-1.webp",
+      "original": "1.png",
+      "width": 1400,
+      "height": 3332,
+      "gapBelow": 0
+    },
+    {
+      "type": "image",
+      "file": "media/02-2.webp",
+      "original": "2.png",
+      "width": 1400,
+      "height": 2501,
+      "gapBelow": 0
+    },
+    {
+      "type": "image",
+      "file": "media/03-3.webp",
+      "original": "3.png",
+      "width": 1400,
+      "height": 5744,
+      "gapBelow": 0
+    },
+    {
+      "type": "image",
+      "file": "media/04-4.webp",
+      "original": "4.png",
+      "width": 1400,
+      "height": 4467,
+      "gapBelow": null
+    }
+  ]
+}

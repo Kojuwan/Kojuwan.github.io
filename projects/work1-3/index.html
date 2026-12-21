@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Project</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Do+Hyeon&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;background:#121214}
+body{background:#121214 url('media/bg-tile.webp') repeat 0 0/156.15px 156.15px}
+.page{padding:0px 0px;color:#f4f4f4;font-family:"Do Hyeon",system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif}
+.col{max-width:1400px;margin:0 auto}
+.col img,.col video{display:block;width:100%;height:auto}
+.row{display:flex;gap:24px;align-items:center;justify-content:center}.row>*{min-width:0;width:0!important;height:auto}
+.hd{margin-bottom:17px}.hd h1{margin:0;font-size:clamp(28px,4vw,48px);line-height:1.1;font-weight:400}.hd p{margin:12px 0 0;opacity:.75;font-size:17px;line-height:1.6}
+
+.txw{container-type:inline-size}
+.tx-t,.tx-b{margin:0;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.tx-t{text-wrap:balance}.tx-b{text-wrap:pretty}
+.tx-anim .tx-t,.tx-anim .tx-b{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
+.tx-anim .tx-b{transition-delay:.15s}
+.tx-anim.in .tx-t,.tx-anim.in .tx-b{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.tx-anim .tx-t,.tx-anim .tx-b{opacity:1;transform:none;transition:none}}
+
+.arw{container-type:inline-size}
+.ar{position:relative}
+.ar-hd{position:relative}.ar-line{border:0;border-top:2px solid;margin:0 0 clamp(20px,4cqw,52px)}
+.ar-hd h2{margin:0;line-height:1.1;letter-spacing:-.01em;word-break:keep-all}
+.ar-crumb{margin-right:.45em}.ar-crumb i{font-style:normal;font-size:.55em;margin-left:.35em;vertical-align:.18em}
+.ar-reset{position:static;display:inline-flex;align-items:center;gap:.5em;min-height:var(--chh,32px);padding:.25em .9em;border:var(--chb,2px) solid var(--chc);border-radius:var(--chr,6px);background:var(--cha);color:#fff;cursor:pointer;line-height:1.2}
+.ar-reset[hidden]{display:none}
+.ar-grid{display:grid;grid-template-columns:repeat(var(--c),minmax(0,var(--cw)));scroll-margin-top:24px;align-content:start;align-items:start}
+.ar.f .ar-grid{min-height:calc(100vh - 48px)}
+.ar.f .ar-hd h2{display:none}
+.ar.f .ar-reset{font-size:var(--ftfs,var(--tfs))!important;min-height:0;padding:var(--ftpy,.24em) var(--ftpx,.42em);gap:.3em;border-radius:var(--ftr,.2em);line-height:1;align-items:center;background:var(--ftbg,var(--cha));color:var(--ftc,#fff);border-width:var(--ftbw,var(--chb,2px));border-color:var(--ftbc,var(--chc))}
+.ar-reset span,.ar-reset i{display:block;line-height:1;text-box:trim-both cap alphabetic}
+.ar-reset span{transform:translateY(var(--fty,0em))}
+.ar.f .ar-reset i{font-style:normal;font-size:var(--ftx,.62em);transform:translateY(var(--fty,0em))}
+.ar-chip{text-box:trim-both cap alphabetic;justify-content:center}
+.ar-reset i{font-style:normal}
+.ar-hd{scroll-margin-top:24px}
+.arw.ar-off{display:none!important}
+@container (max-width:720px){.ar-grid{--c:var(--mc);--cw:1fr}}
+.ar-it{position:relative;display:flex;flex-direction:column;overflow:hidden;transition:transform .25s ease,box-shadow .25s ease}
+.ar-it:hover{transform:translateY(-4px);box-shadow:0 14px 30px -14px rgba(0,0,0,.6)}
+.ar.rv .ar-it:not(.shown){opacity:0;transform:translateY(var(--rdist,48px))}
+.ar.rv-reset .ar-it{transition:none!important;animation:none!important}
+.ar.rv .ar-it.rv-in{transition:opacity var(--rd,650ms) ease var(--d,0ms),transform var(--rd,650ms) cubic-bezier(.2,.8,.2,1) var(--d,0ms)}
+.ar-it.out{display:none}
+.ar-it.in{animation:ar-in .38s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ar-in{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.ar-m{position:relative;overflow:hidden;background:#000}
+.ar-mm{display:block;width:100%!important;height:100%!important;max-width:none}
+.ar-badge{position:absolute;top:8px;right:8px;z-index:2;padding:.15em .55em .2em;border:var(--bb,2px) solid #fff;border-radius:6px;background:rgba(0,0,0,.6);color:#fff;font-size:var(--bs,clamp(12px,1.4cqw,18px));line-height:1.2;pointer-events:none}
+.ar-cap{padding:clamp(10px,1.3cqw,16px) clamp(12px,1.4cqw,18px) clamp(12px,1.5cqw,20px)}
+.ar-cap h3{margin:0 0 .45em;line-height:1.15;word-break:keep-all}
+.ar-chips{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:.5em}
+.ar-chip{box-sizing:border-box;display:inline-flex;align-items:center;min-height:var(--chh,32px);padding:.2em .95em;border:var(--chb,2px) solid var(--chc);border-radius:var(--chr,6px);background:transparent;color:var(--chc);cursor:pointer;line-height:1.2;transition:background .2s,color .2s}
+.ar-chip:hover{background:color-mix(in srgb,var(--chc) 16%,transparent)}
+.ar-chip.on,.ar-chip[aria-pressed=true]{background:var(--cha);border-color:var(--cha);color:#fff}
+.ar-open{position:absolute;inset:0;z-index:1;border:0;padding:0;margin:0;background:none;cursor:zoom-in;border-radius:inherit}
+.ar-open:focus-visible,.ar-chip:focus-visible,.ar-reset:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ar-empty{display:grid;place-items:center;min-height:220px;border:2px dashed rgba(127,127,127,.45);border-radius:12px;color:rgba(127,127,127,.9);font:500 15px/1.5 "IBM Plex Sans KR",sans-serif}
+.ar-pop{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;padding:clamp(16px,4vw,56px);background:rgba(0,0,0,.82);opacity:0;transition:opacity .22s ease}
+.ar-pop.show{opacity:1}
+.ar-pbox{position:relative;display:flex;flex-direction:column;align-items:flex-start;max-width:100%;transform:scale(.96);transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.ar-pop.show .ar-pbox{transform:none}
+.ar-pm{display:block;box-sizing:border-box;max-width:min(calc(100vw - 2 * (var(--xs,64px) + var(--xg,16px)) - 96px),1400px);max-height:calc(100vh - 190px);width:auto;height:auto;border-radius:12px;box-shadow:0 30px 80px -20px rgba(0,0,0,.8);background:#000}
+.ar-pcap{margin-top:16px;max-width:min(92vw,900px)}
+.ar-pcap h3{margin:0;font-size:clamp(22px,3vw,36px);line-height:1.15;color:#fff}
+.ar-pcap p{margin:8px 0 0;font:16px/1.65 system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;color:rgba(255,255,255,.78);white-space:pre-wrap}
+.ar-pmw{position:relative;display:block}
+.ar-snd{position:absolute;left:12px;bottom:12px;z-index:2;width:44px;height:44px;border:0;border-radius:50%;background:rgba(0,0,0,.6);color:#fff;display:grid;place-items:center;padding:0;cursor:pointer;transition:background .2s}
+.ar-snd:hover{background:rgba(0,0,0,.85)}.ar-snd svg{width:22px;height:22px}.ar-snd:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.ar-x{position:absolute;top:var(--xy,0px);left:100%;margin-left:var(--xg,16px);width:var(--xs,64px);height:var(--xs,64px);z-index:2;border:0;border-radius:50%;background:var(--xbg,#fff);color:var(--xfg,#111);cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 6px 20px rgba(0,0,0,.35)}
+.ar-x svg{width:46%;height:46%}
+.ar-nav{position:fixed;top:50%;width:52px;height:52px;margin-top:-26px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font:32px/1 system-ui,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0 0 4px}
+.ar-nav:hover{background:rgba(255,255,255,.28)}.ar-nav[hidden]{display:none}
+.ar-prev{left:clamp(8px,2vw,28px)}.ar-next{right:clamp(8px,2vw,28px)}
+.ar-x:focus-visible,.ar-nav:focus-visible{outline:3px solid #ff4f00;outline-offset:3px}
+@media(max-width:700px){.ar-pm{max-width:calc(100vw - 32px);max-height:calc(100vh - 220px)}.ar-pop{padding-top:calc(var(--xs,64px) + 40px)}.ar-x{left:auto;right:0;top:calc(-1 * var(--xs,64px) - 12px);margin:0}}
+@media(prefers-reduced-motion:reduce){.ar-it,.ar-pop,.ar-pbox{transition:none}.ar-it.in{animation:none}.ar-it:hover{transform:none}}
+
+
+@media(max-width:600px){.page{padding:0px 0px}}
+</style>
+</head>
+<body>
+<main class="page"><div class="col">
+<img src="media/01-sprk_default_preset_name_custom-23.webp" alt="SPRK_default_preset_name_custom – 23" width="1440" height="1059" fetchpriority="high" decoding="async">
+<div class="txw" style="margin-top:17px"><div class="tx tx-anim" style="padding:64px 0 64px;text-align:center"><div class="tx-in" style="max-width:450px;margin:0 auto"><h2 class="tx-t" style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(27px,3.786cqw,53px);line-height:1.2;letter-spacing:0.000em;color:#f5f0e1;text-shadow:0 5px 0px #000000;-webkit-text-stroke:3px #000000;paint-order:stroke fill">Over View</h2><p class="tx-b" style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(15px,1.286cqw,18px);line-height:1.6;letter-spacing:0.000em;color:#c9ced6;margin-top:20px">쿵쿵 버스터즈의 비주얼 스타일 및 세계관에서 소구점을 뽑아내어 프로모션 리소스들을 제작하였습니다. 영상은 AI와 편집프로그램, 트랜지션 에셋등을 활용하여 제작하였습니다.</p></div></div></div>
+<div class="arw" id="s-cpi79x5w" style="margin-top:60px"><div class="ar" data-snd="1" data-pd="&#39;Do Hyeon&#39;,&#39;Apple SD Gothic Neo&#39;,sans-serif|400|20|#c8c8c8|1.65" data-rv="seq" data-rs="90" data-dim="0.82" data-x="48|25|0|#ffffff|#111111" data-pb="2px solid #8e959b" style="--tfs:clamp(26px,4.571cqw,64px);--ftr:10px;--ftbg:#8b949b;--ftc:#ffffff;--ftbw:2px;--ftbc:#e9e4d6;--ftpx:0.42em;--ftpy:0.24em;--ftx:0.62em;--fty:0em;--rd:650ms;--rdist:48px;--chh:32px;--chb:2px;--chr:6px;--bs:clamp(11px,1.286cqw,18px);--bb:2px;--c:4;--mc:2;--cw:1fr;padding:48px clamp(16px,5.357cqw,75px) 96px"><header class="ar-hd" style="margin-bottom:clamp(20px,4.000cqw,56px)"><hr class="ar-line" style="border-color:#4f6472"><h2 style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(26px,4.571cqw,64px);color:#f4efe1"><span class="ar-bt">마켓 스크린샷</span></h2><button type="button" class="ar-reset" hidden style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-size:clamp(12px,1.143cqw,16px);--chc:#e9e4d6;--cha:#8b949b"></button></header><div class="ar-grid" style="gap:clamp(14px,4.000cqw,56px) clamp(12px,3.571cqw,50px);justify-content:start"><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px"><img class="ar-mm" src="media/archive1-01.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" style="object-fit:cover"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px"><img class="ar-mm" src="media/archive1-02.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" style="object-fit:cover"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px"><img class="ar-mm" src="media/archive1-03.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" style="object-fit:cover"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px"><img class="ar-mm" src="media/archive1-04.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" style="object-fit:cover"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px"><img class="ar-mm" src="media/archive1-05.webp" alt="" width="1080" height="1920" loading="lazy" decoding="async" style="object-fit:cover"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px"><img class="ar-mm" src="media/archive1-06.webp" alt="" width="1024" height="500" loading="lazy" decoding="async" style="object-fit:cover"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button><template class="ar-desc">GraphicImage</template></article></div></div></div>
+<div class="arw" id="s-la5ik8hm" style="margin-top:17px"><div class="ar" data-snd="1" data-pd="&#39;Do Hyeon&#39;,&#39;Apple SD Gothic Neo&#39;,sans-serif|400|20|#c8c8c8|1.65" data-rv="seq" data-rs="90" data-dim="0.82" data-x="48|25|0|#ffffff|#111111" data-pb="2px solid #8e959b" style="--tfs:clamp(26px,4.571cqw,64px);--ftr:10px;--ftbg:#8b949b;--ftc:#ffffff;--ftbw:2px;--ftbc:#e9e4d6;--ftpx:0.42em;--ftpy:0.24em;--ftx:0.62em;--fty:0em;--rd:650ms;--rdist:48px;--chh:32px;--chb:2px;--chr:6px;--bs:clamp(11px,1.286cqw,18px);--bb:2px;--c:4;--mc:2;--cw:1fr;padding:48px clamp(16px,5.357cqw,75px) 96px"><header class="ar-hd" style="margin-bottom:clamp(20px,4.000cqw,56px)"><hr class="ar-line" style="border-color:#4f6472"><h2 style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(26px,4.571cqw,64px);color:#f4efe1"><span class="ar-bt">영상</span></h2><button type="button" class="ar-reset" hidden style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-size:clamp(12px,1.143cqw,16px);--chc:#e9e4d6;--cha:#8b949b"></button></header><div class="ar-grid" style="gap:clamp(14px,4.000cqw,56px) clamp(12px,3.571cqw,50px);justify-content:start"><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px 12px 0 0"><video class="ar-mm ar-v" data-src="media/archive2-01.mp4" poster="media/archive2-01-poster.webp" preload="none" width="1080" height="1920" muted loop playsinline style="object-fit:cover"></video><span class="ar-badge" style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif">Video</span></div><div class="ar-cap"><h3 style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(16px,2.000cqw,28px);color:#f4efe1">프로모션 비디오</h3></div><button type="button" class="ar-open" aria-label="프로모션 비디오 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px 12px 0 0"><video class="ar-mm ar-v" data-src="media/archive2-02.mp4" poster="media/archive2-02-poster.webp" preload="none" width="1080" height="1920" muted loop playsinline style="object-fit:cover"></video><span class="ar-badge" style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif">Video</span></div><div class="ar-cap"><h3 style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(16px,2.000cqw,28px);color:#f4efe1">인트로</h3></div><button type="button" class="ar-open" aria-label="인트로 자세히 보기"></button><template class="ar-desc">인게임 최초 실행 시 1회 뜨는 영상입니다. </template></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:9/16;border-radius:12px 12px 0 0"><video class="ar-mm ar-v" data-src="media/archive2-03.mp4" poster="media/archive2-03-poster.webp" preload="none" width="1080" height="1920" muted loop playsinline style="object-fit:cover"></video><span class="ar-badge" style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif">Video</span></div><div class="ar-cap"><h3 style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(16px,2.000cqw,28px);color:#f4efe1">바이럴 Ads</h3></div><button type="button" class="ar-open" aria-label="바이럴 Ads 자세히 보기"></button></article></div></div></div>
+<div class="arw" id="s-60486cj1" style="margin-top:17px"><div class="ar" data-snd="1" data-pd="&#39;Do Hyeon&#39;,&#39;Apple SD Gothic Neo&#39;,sans-serif|400|18|#c8c8c8|1.65" data-rv="seq" data-rs="90" data-dim="0.9" data-x="48|25|0|#ffffff|#111111" data-pb="2px solid #8e959b" style="--tfs:clamp(26px,4.571cqw,64px);--ftr:10px;--ftbg:#8b949b;--ftc:#ffffff;--ftbw:2px;--ftbc:#e9e4d6;--ftpx:0.42em;--ftpy:0.24em;--ftx:0.62em;--fty:0em;--rd:650ms;--rdist:48px;--chh:32px;--chb:2px;--chr:6px;--bs:clamp(11px,1.286cqw,18px);--bb:2px;--c:3;--mc:2;--cw:1fr;padding:48px clamp(16px,5.357cqw,75px) 96px"><header class="ar-hd" style="margin-bottom:clamp(20px,4.000cqw,56px)"><hr class="ar-line" style="border-color:#4f6472"><h2 style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(26px,4.571cqw,64px);color:#f4efe1"><span class="ar-bt">앱아이콘 A/B</span></h2><button type="button" class="ar-reset" hidden style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-size:clamp(12px,1.143cqw,16px);--chc:#e9e4d6;--cha:#8b949b"></button></header><div class="ar-grid" style="gap:clamp(14px,4.000cqw,56px) clamp(12px,3.571cqw,50px);justify-content:start"><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:200/200;border-radius:12px"><img class="ar-mm" src="media/archive3-01.webp" alt="" width="512" height="512" loading="lazy" decoding="async" style="object-fit:contain"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:200/200;border-radius:12px"><img class="ar-mm" src="media/archive3-02.webp" alt="" width="1024" height="1024" loading="lazy" decoding="async" style="object-fit:contain"></div><button type="button" class="ar-open" aria-label="항목 자세히 보기"></button></article><article class="ar-it" data-chips="" style="background:rgba(0,0,0,0.3);border-radius:12px"><div class="ar-m" style="aspect-ratio:200/200;border-radius:12px 12px 0 0"><img class="ar-mm" src="media/archive3-03.webp" alt="Legacy" width="512" height="512" loading="lazy" decoding="async" style="object-fit:contain"></div><div class="ar-cap"><h3 style="font-family:'Do Hyeon','Apple SD Gothic Neo',sans-serif;font-weight:400;font-size:clamp(16px,2.000cqw,28px);color:#f4efe1">Legacy</h3></div><button type="button" class="ar-open" aria-label="Legacy 자세히 보기"></button><template class="ar-desc">기존에 쓰였던 앱 아이콘입니다.</template></article></div></div></div>
+<img src="media/02-footer.webp" alt="Footer" width="1440" height="557" style="margin-top:17px" loading="lazy" decoding="async">
+</div></main>
+<script>
+/* 텍스트 섹션: 화면에 들어오면 떠오르며 나타나기 */
+(function(){var ts=[].slice.call(document.querySelectorAll('.tx-anim'));if(!('IntersectionObserver' in window)){ts.forEach(function(t){t.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});ts.forEach(function(t){io.observe(t)})})();
+</script>
+<script>
+/* 아카이빙: 칩으로 거르기, 마우스를 올리면 영상 재생, 누르면 크게 보기 */
+(function arRT(root,ed){
+  var calm=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function vload(v){if(!v.getAttribute('src')&&v.getAttribute('data-src'))v.setAttribute('src',v.getAttribute('data-src'))}
+  function vplay(v){vload(v);try{v.currentTime=0}catch(_){}var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  function vstop(v){if(!v.paused)v.pause();try{if(v.currentTime>0)v.currentTime=0}catch(_){}}
+  [].forEach.call(root.querySelectorAll('.ar'),function(ar){
+    if(ar._ar)return;ar._ar=1;
+    var grid=ar.querySelector('.ar-grid'),rs=ar.querySelector('.ar-reset'),cur=null;
+    function its(){return grid?[].slice.call(grid.querySelectorAll('.ar-it')):[]}
+    /* 칩 거르기: 모든 아카이빙 섹션에서 같은 칩을 가진 카드를 이 섹션 그리드로 모아요. 다른 섹션은 잠시 숨기고, ✕ 로 원래대로 */
+    function chipsOf(it){return (it.getAttribute('data-chips')||'').split('|')}
+    function setChipUI(it,c){[].forEach.call(it.querySelectorAll('.ar-chip'),function(b){var on=!!c&&b.getAttribute('data-chip')===c;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on?'true':'false')})}
+    function cgRe(){[].forEach.call(document.querySelectorAll('.cg'),function(g){if(g._cgApply)g._cgApply()})}
+    function restoreAll(){var st=document._arF;if(!st)return;document._arF=null;document.documentElement.classList.remove('ar-filtering');setTimeout(cgRe,0);
+      st.list.forEach(function(o){o.orig.forEach(function(it){o.grid.appendChild(it);it.classList.remove('out','in');it.style.animationDelay='';setChipUI(it,null)});
+        o.ar.classList.remove('f');if(o.wrap)o.wrap.classList.remove('ar-off');var r=o.ar.querySelector('.ar-reset');if(r){r.hidden=true;r.textContent=''}})}
+    window.__arRestore=restoreAll;
+    function scrollTo(host){var t=host.querySelector('.ar-hd')||host.querySelector('.ar-grid');if(!t)return;var w=host.parentNode;
+      setTimeout(function(){var x=t.isConnected?t:(w&&(w.querySelector('.ar-hd')||w.querySelector('.ar-grid')));if(!x)return;try{x.scrollIntoView({behavior:calm?'auto':'smooth',block:'start'})}catch(_){x.scrollIntoView(true)}},30)}
+    function filter(c,noScroll,from){var st=document._arF,anc=st?st.anc:(from?{el:from,top:from.getBoundingClientRect().top}:{el:null,y:window.scrollY});restoreAll();cur=c;
+      if(!c){if(!noScroll&&anc){var el=anc.el;if(el&&el.isConnected){var d=el.getBoundingClientRect().top-anc.top;window.scrollBy(0,d);var sc=el.parentElement;while(sc&&sc!==document.body){if(sc.scrollHeight>sc.clientHeight&&/(auto|scroll)/.test(getComputedStyle(sc).overflowY)){sc.scrollTop+=el.getBoundingClientRect().top-anc.top;break}sc=sc.parentElement}}else if(anc.y!=null)window.scrollTo(0,anc.y)}return}
+      if(c){var list=[];[].forEach.call(document.querySelectorAll('.ar'),function(a){var g=a.querySelector('.ar-grid');if(g)list.push({ar:a,grid:g,orig:[].slice.call(g.children),wrap:a.parentNode})});
+        var k=0,mine=[],others=[];
+        list.forEach(function(o){o.orig.forEach(function(it){var ok=chipsOf(it).indexOf(c)>-1;setChipUI(it,c);
+          if(o.ar===ar){it.classList.toggle('out',!ok);if(ok)mine.push(it)}else if(ok){others.push(it);grid.appendChild(it)}});
+          if(o.ar!==ar&&o.wrap)o.wrap.classList.add('ar-off')});
+        mine.concat(others).forEach(function(it){var a=it.closest('.ar');if(a&&a._rvIO)a._rvIO.unobserve(it);if(ar._rvIO)ar._rvIO.unobserve(it);it.classList.remove('rv-in');it.classList.add('shown');
+          if(!calm){it.classList.remove('in');void it.offsetWidth;it.style.animationDelay=Math.min(k++,12)*35+'ms';it.classList.add('in')}});
+        ar.classList.add('f');document._arF={c:c,host:ar,list:list,anc:anc};document.documentElement.classList.add('ar-filtering');
+        if(rs){rs.hidden=false;rs.innerHTML='';var sp=document.createElement('span');sp.textContent=c;rs.appendChild(sp);var x=document.createElement('i');x.setAttribute('aria-hidden','true');x.textContent='✕';rs.appendChild(x);rs.setAttribute('aria-label','‘'+c+'’ 거르기 해제, 전체 보기')}}
+      if(!noScroll)scrollTo(ar)}
+    if(rs)rs.addEventListener('click',function(e){e.stopPropagation();filter(null)});
+    function curOf(){var st=document._arF;return st?st.c:null}
+    if(ed)ar.addEventListener('pointerdown',function(e){if(e.target.closest('.ar-chip,.ar-reset'))e.stopPropagation()});
+    if(!grid)return;
+    /* 스크롤로 보일 때 아래에서 위로 스태거 (seq=왼→오 순서, random=무작위) */
+    function reveal(force){var mode=ar.getAttribute('data-rv');if(!mode||calm||!('IntersectionObserver' in window))return;
+      var stp=+ar.getAttribute('data-rs')||90,all=its();if(ar._rvIO)ar._rvIO.disconnect();
+      ar.classList.add('rv-reset');all.forEach(function(it){it.classList.remove('shown','rv-in');it.style.removeProperty('--d')});ar.classList.add('rv');void ar.offsetWidth;ar.classList.remove('rv-reset');if(force&&force.call)force();
+      var io=new IntersectionObserver(function(es){var L=es.filter(function(e){return e.isIntersecting&&!e.target.classList.contains('shown')}).map(function(e){return e.target});
+        if(!L.length)return;L.sort(function(a,b){return all.indexOf(a)-all.indexOf(b)});
+        if(mode==='random')for(var i=L.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=L[i];L[i]=L[j];L[j]=t}
+        L.forEach(function(it,k){io.unobserve(it);it.style.setProperty('--d',k*stp+'ms');it.classList.add('rv-in');
+          requestAnimationFrame(function(){requestAnimationFrame(function(){it.classList.add('shown')})});
+          setTimeout(function(){it.classList.remove('rv-in');it.style.removeProperty('--d')},k*stp+(parseFloat(getComputedStyle(ar).getPropertyValue('--rd'))||650)+80)})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+      ar._rvIO=io;all.forEach(function(it){io.observe(it)})}
+    if(!ed)reveal();ar._arPlay=function(cb){reveal(cb||true)};
+    grid.addEventListener('click',function(e){var b=e.target.closest('.ar-chip');if(b){e.stopPropagation();var c=b.getAttribute('data-chip');filter(curOf()===c?null:c,false,b.closest('.ar-it'));return}
+      var it=e.target.closest('.ar-it');if(it)open(it)});
+    its().forEach(function(it){var v=it.querySelector('video.ar-v');if(!v)return;
+      it.addEventListener('pointerenter',function(e){if(e.pointerType!=='touch')vplay(v)});
+      it.addEventListener('pointerleave',function(){vstop(v)});
+      var ob=it.querySelector('.ar-open');if(ob){ob.addEventListener('focus',function(){vplay(v)});ob.addEventListener('blur',function(){vstop(v)})}});
+    /* 팝업 */
+    var pop=null,at=null,back=null;
+    function vis(){return its().filter(function(x){return !x.classList.contains('out')})}
+    function fill(it){at=it;var src=it.querySelector('.ar-mm'),h=it.querySelector('h3'),d=it.querySelector('.ar-desc'),box=pop.querySelector('.ar-pbox'),old=box.querySelector('.ar-pm');
+      var m;if(src&&src.tagName==='VIDEO'){m=document.createElement('video');m.src=src.getAttribute('src')&&src.getAttribute('src').indexOf('#t=')<0?src.getAttribute('src'):(src.getAttribute('data-src')||(src.getAttribute('src')||'').replace(/#t=.*$/,''));
+        if(src.getAttribute('poster'))m.poster=src.getAttribute('poster');var snd=ar.getAttribute('data-snd')==='1'&&window.__arSound!==false;m.muted=!snd;m.defaultMuted=!snd;m.loop=true;m.playsInline=true;m.setAttribute('playsinline','');m.autoplay=!calm;if(calm)m.controls=true;
+        m.addEventListener('click',function(){if(m.paused){var p=m.play();if(p&&p.catch)p.catch(function(){})}else m.pause()})}
+      else{m=document.createElement('img');m.src=src?src.currentSrc||src.src:'';m.alt=h?h.textContent:''}
+      m.className='ar-pm';m.style.border=ar.getAttribute('data-pb')||'none';if(old)old.replaceWith(m);else{var w=box.querySelector('.ar-pmw');w.insertBefore(m,w.firstChild)}
+      var sb=box.querySelector('.ar-snd');if(sb)sb.remove();
+      if(m.tagName==='VIDEO'){var p=m.play&&!calm&&m.play();if(p&&p.catch)p.catch(function(){if(!m.muted){m.muted=true;if(typeof setS==='function')setS();var q=m.play();if(q&&q.catch)q.catch(function(){})}})
+        if(ar.getAttribute('data-snd')==='1'){sb=document.createElement('button');sb.type='button';sb.className='ar-snd';
+          var setS=function(){sb.innerHTML=m.muted?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="m22 9-6 6M16 9l6 6"/></svg>':'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';sb.setAttribute('aria-label',m.muted?'소리 켜기':'소리 끄기');sb.setAttribute('aria-pressed',m.muted?'false':'true')};
+          setS();sb.addEventListener('click',function(e){e.stopPropagation();m.muted=!m.muted;window.__arSound=!m.muted;setS();if(m.paused){var q=m.play();if(q&&q.catch)q.catch(function(){})}});
+          box.querySelector('.ar-pmw').appendChild(sb)}}
+      var cap=box.querySelector('.ar-pcap'),t=cap.querySelector('h3'),pp=cap.querySelector('p');
+      t.textContent=h?h.textContent:'';if(h){t.style.fontFamily=h.style.fontFamily;t.style.fontWeight=h.style.fontWeight;t.style.color=h.style.color||'#fff'}
+      pp.textContent=d?(d.content?d.content.textContent:d.textContent):'';var pd=(ar.getAttribute('data-pd')||'').split('|');if(pd.length>=4){pp.style.fontFamily=pd[0]||'';pp.style.fontWeight=pd[1];pp.style.fontSize=pd[2]+'px';pp.style.color=pd[3];if(pd[4])pp.style.lineHeight=pd[4]}pp.hidden=!d;cap.hidden=!h&&!d;pop.setAttribute('aria-label',h?h.textContent:'자세히 보기');
+      var L=vis();pop.querySelector('.ar-prev').hidden=pop.querySelector('.ar-next').hidden=L.length<2}
+    function step(d){var L=vis(),i=L.indexOf(at);if(L.length<2)return;fill(L[(i+d+L.length)%L.length])}
+    function key(e){if(!pop)return;if(e.key==='Escape'){e.preventDefault();close()}else if(e.key==='ArrowRight'){e.preventDefault();step(1)}else if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}
+      else if(e.key==='Tab'){var f=[].slice.call(pop.querySelectorAll('button:not([hidden])'));if(!f.length)return;var i=f.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();f[f.length-1].focus()}else if(!e.shiftKey&&i===f.length-1){e.preventDefault();f[0].focus()}}}
+    function open(it){if(pop)return fill(it);back=document.activeElement;[].forEach.call(ar.querySelectorAll('video.ar-v'),vstop);
+      pop=document.createElement('div');pop.className='ar-pop';pop.setAttribute('role','dialog');pop.setAttribute('aria-modal','true');pop.style.background='rgba(0,0,0,'+(ar.getAttribute('data-dim')||.82)+')';var xd=(ar.getAttribute('data-x')||'').split('|');if(xd.length===5){pop.style.setProperty('--xs',xd[0]+'px');pop.style.setProperty('--xg',xd[1]+'px');pop.style.setProperty('--xy',xd[2]+'px');pop.style.setProperty('--xbg',xd[3]);pop.style.setProperty('--xfg',xd[4])}
+      pop.innerHTML='<div class="ar-pbox"><div class="ar-pmw"><button type="button" class="ar-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="ar-pcap"><h3></h3><p></p></div></div><button type="button" class="ar-nav ar-prev" aria-label="이전">‹</button><button type="button" class="ar-nav ar-next" aria-label="다음">›</button>';
+      document.body.appendChild(pop);fill(it);
+      pop.addEventListener('click',function(e){if(e.target===pop)close()});
+      pop.querySelector('.ar-x').addEventListener('click',close);pop.querySelector('.ar-prev').addEventListener('click',function(){step(-1)});pop.querySelector('.ar-next').addEventListener('click',function(){step(1)});
+      document.addEventListener('keydown',key,true);pop._ov=document.documentElement.style.overflow;document.documentElement.style.overflow='hidden';
+      requestAnimationFrame(function(){pop&&pop.classList.add('show')});pop.querySelector('.ar-x').focus()}
+    function close(){if(!pop)return;var p=pop;pop=null;document.removeEventListener('keydown',key,true);document.documentElement.style.overflow=p._ov||'';
+      var v=p.querySelector('video');if(v)v.pause();p.classList.remove('show');setTimeout(function(){p.remove()},calm?0:220);
+      var o=at&&at.querySelector('.ar-open');try{(o||back)&&(o||back).focus({preventScroll:true})}catch(_){}}
+    ar._arClose=close;ar._arFilter=filter;
+  });
+})(document);
+</script>
+</body>
+</html>
