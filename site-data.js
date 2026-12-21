@@ -1876,6 +1876,16 @@ window.SITE_DATA = {
     "tipR": 20,
     "tipPy": 9
   },
+  "footer": {
+    "on": 1,
+    "text": "© {year} 고주완. All rights reserved.",
+    "topLabel": "맨 위로",
+    "fs": 14,
+    "textA": 0.62,
+    "lineA": 0.16,
+    "pt": 28,
+    "pb": 40
+  },
   "popup": {
     "w": 1072,
     "top": 68,

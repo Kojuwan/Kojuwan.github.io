@@ -522,6 +522,10 @@
   (hold*100).toFixed(1)+'%{opacity:1;transform:translate(-50%,-100%) translateY(0);animation-timing-function:cubic-bezier(.55,0,.8,.2)}'+
   '100%{opacity:0;transform:translate(-50%,-100%) translateY('+R+'px)}}'+
   '@media (prefers-reduced-motion:reduce){.ftip{animation:ftipR '+D+'s linear forwards}@keyframes ftipR{0%,80%{opacity:1}100%{opacity:0}}}'})()+
+(function(){var F=S.footer||{};if(F.on!=null&&!+F.on)return '';var c=(S.secs||{}).contact||{},inv=+c.invert,FG=inv?(c.invFg||t.bg):t.fg,BG=inv?(c.invBg||t.fg):(c.bg||t.bg);
+  return '.foot{--fg:'+hexA(FG,n(F.textA,.62))+';--bg:'+BG+';background:'+BG+';color:var(--fg);padding:0 var(--pad) '+n(F.pb,40)+'px}'+
+  '.foot-in{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 24px;padding-top:'+n(F.pt,28)+'px;border-top:1px solid '+hexA(FG,n(F.lineA,.16))+'}'+
+  '.foot-c{margin:0;font-weight:500;font-size:'+n(F.fs,14)+'px}.foot-top{display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:'+n(F.fs,14)+'px;text-decoration:none;color:var(--fg);transition:color .2s}.foot-top:hover,.foot-top:focus-visible{color:'+FG+'}'})()+
 '.ctip{position:relative}.ctip em{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);padding:5px 9px;border-radius:5px;background:var(--fg);color:var(--bg);font-style:normal;font-size:12px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}.ctip em.show{opacity:1}'+
 /* popup */
 '.pop{position:fixed;inset:0;z-index:100;display:none}.pop.open{display:block}'+
@@ -658,6 +662,8 @@
     return '<section class="sec" id="contact" data-sec="contact"><div class="sec-hd"><h2 class="h2">'+br(C.title)+'</h2></div><div class="contact">'+
       C.rows.map(function(r){return '<div class="crow">'+(ICON[r.icon]||'')+'<span>'+esc(r.text)+'</span>'+(+r.copy?'<span class="ctip"><button class="pill" data-copy="'+esc(r.text)+'">'+esc(C.copyLabel||'복사')+'</button><em role="status">'+esc(C.copiedMsg||'복사했어요')+'</em></span>':'')+'</div>'}).join('')+'</div></section>';
   }
+  function footerHTML(){var F=S.footer||{};if(F.on!=null&&!+F.on)return '';
+    return '<footer class="foot"><div class="foot-in"><p class="foot-c">'+esc(String(F.text||'© {year} 고주완. All rights reserved.').replace(/\{year\}/g,new Date().getFullYear()))+'</p><a class="foot-top" href="#top">'+esc(F.topLabel||'맨 위로')+'<span aria-hidden="true">↑</span></a></div></footer>'}
   function popHTML(){return '<div class="pop" role="dialog" aria-modal="true" aria-label="프로젝트 자세히 보기"><div class="pop-dim"></div><div class="pop-tabs"></div><div class="pop-box"><iframe title="프로젝트 페이지" loading="lazy"></iframe></div>'+(U(S.popup.xImg)?'<button class="pop-x img" aria-label="닫기"><img src="'+esc(U(S.popup.xImg))+'" alt=""></button>':'<button class="pop-x" aria-label="닫기"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button>')+'</div>'}
 
   /* ---------- 배경 질감 (코드 생성) ---------- */
@@ -914,7 +920,7 @@
     if(!root){root=document.getElementById('site')}
     var y=window.scrollY,openId=root.querySelector('.pop.open')?popItem&&popItem.id:null;
     if(heroVid&&heroVid.parentNode)heroVid.remove();
-    root.innerHTML='<div id="bgtex"></div>'+navHTML()+heroHTML()+'<main>'+secOrder().map(function(k){return ({works:worksHTML,timeline:timelineHTML,about:aboutHTML,tools:toolsHTML,contact:contactHTML})[k]()}).join('')+'</main>'+popHTML();
+    root.innerHTML='<div id="bgtex"></div>'+navHTML()+heroHTML()+'<main>'+secOrder().map(function(k){return ({works:worksHTML,timeline:timelineHTML,about:aboutHTML,tools:toolsHTML,contact:contactHTML})[k]()}).join('')+'</main>'+footerHTML()+popHTML();
     bindHero();bindNav();bindTimeline();bindPop();bindTools();bindCopy();bindReveal();bindSnap();bindCursor();
     if(openId)openPop(openId,popIdx);
     window.scrollTo(0,y);
