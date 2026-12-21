@@ -452,7 +452,7 @@
     if(r)o+=id+'{'+r+'}';
     if(+c.plate){var P=n(c.plPad,40),PT=pt==null?(nested?0:n(t.secGap,180)):pt,PB=pb==null?0:pb,IX=n(c.inX,0),IY=n(c.inY,0);
       if(IX||IY)o+=nested?id+'{padding:'+(PT+IY)+'px '+IX+'px '+(PB+IY)+'px}':id+'{padding-top:'+(PT+IY)+'px;padding-bottom:'+(PB+IY)+'px;padding-left:calc(var(--pad) + '+IX+'px);padding-right:calc(var(--pad) + '+IX+'px)}';
-      o+=id+'::before{content:"";position:absolute;z-index:0;pointer-events:none;left:'+(nested?(-P)+'px':'calc(var(--pad) - '+P+'px)')+';right:'+(nested?(-P)+'px':'calc(var(--pad) - '+P+'px)')+';top:'+(PT-P)+'px;bottom:'+(PB-P)+'px;border-radius:'+n(c.plR,28)+'px;background:'+hexA(bgc||'#1a1a1c',+c.invert?1:n(c.bgA,1))+'}'+id+'>*{position:relative;z-index:1}'}
+      o+=id+'::before{content:"";position:absolute;z-index:0;pointer-events:none;left:'+(nested?(-P)+'px':'calc(var(--pad) - '+P+'px)')+';right:'+(nested?(-P)+'px':'calc(var(--pad) - '+P+'px)')+';top:'+(PT-P)+'px;bottom:'+(PB-P)+'px;border-radius:'+n(c.plR,28)+'px;background:'+hexA(bgc||'#1a1a1c',+c.invert?1:n(c.bgA,1))+'}'+id+'>*{position:relative;z-index:1}';o+='@media (max-width:760px){'+id+'::before{left:'+(nested?'max(-'+P+'px,calc(-1 * var(--pad)))':'max(0px,calc(var(--pad) - '+P+'px))')+';right:'+(nested?'max(-'+P+'px,calc(-1 * var(--pad)))':'max(0px,calc(var(--pad) - '+P+'px))')+'}}'}
   });return o})()+
 '.sec-hd{display:flex;align-items:flex-start;justify-content:space-between;gap:24px;margin-bottom:'+n(t.hdGap,64)+'px}'+
 '.h2{margin:0;font-weight:900;font-size:var(--h2);line-height:1.28;letter-spacing:-.01em;white-space:normal}'+
@@ -512,6 +512,7 @@
 '.tip:before{content:"";position:absolute;left:'+Math.round(n(tools.size,60)/2-7)+'px;top:-7px;border:7px solid transparent;border-top:0;border-bottom-color:#fff}'+
 '.tip b{display:block;font-weight:500;font-size:14px;margin-bottom:6px}.tip span{font-size:13px;line-height:1.5;white-space:pre-line;color:#444}'+
 '.tool:hover .tip,.tool:focus-visible .tip{opacity:1;transform:none}'+
+'@media (max-width:760px){.tip{max-width:min(240px,calc(100vw - 40px))}.tip.flip{left:auto;right:0}.tip.flip:before{left:auto;right:'+Math.round(n(tools.size,60)/2-7)+'px}}'+
 '.contact{display:flex;flex-direction:column;gap:18px}.crow{display:flex;align-items:center;gap:14px}.crow svg{width:20px;height:20px;flex:none}'+
 '.crow span{font-weight:300;font-size:'+n(S.contact.fs,26)+'px;min-width:'+n(S.contact.textW,320)+'px}'+
 (function(){var C=S.contact||{},R=n(C.tipRise,20),D=n(C.tipDur,1.4),hold=Math.max(.3,Math.min(.85,1-n(C.tipOut,.45)/D));
@@ -1040,5 +1041,11 @@
 <script>var S=window.SITE_DATA;var A={};
 var R=SiteRuntime({mode:'site',fontUrl9:'fonts/paperlogy-9black.woff',projUrl:function(it,p){return 'projects/'+p.slug+'/index.html'},post:function(){}});
 R.render(S,A);</script>
+<script>/* 모바일 전용: 화면 오른쪽 밖으로 나가는 툴 말풍선을 왼쪽으로 뒤집어 가로 스크롤을 막는다 (PC는 영향 없음) */
+(function(){var mq=matchMedia('(max-width:760px)');
+function fit(){var tips=document.querySelectorAll('.tip');for(var i=0;i<tips.length;i++)tips[i].classList.remove('flip');if(!mq.matches)return;
+var vw=document.documentElement.clientWidth;for(var j=0;j<tips.length;j++){var t=tips[j];if(t.offsetParent&&t.getBoundingClientRect().right>vw-8)t.classList.add('flip')}}
+var q=0;function later(){clearTimeout(q);q=setTimeout(fit,60)}
+addEventListener('load',later);addEventListener('resize',later);document.addEventListener('click',later,true);if(document.fonts)document.fonts.ready.then(later);later()})();</script>
 </body>
 </html>
