@@ -1824,7 +1824,6 @@ window.SITE_DATA = {
         "desc": "협업, 문서 관리",
         "icon": "assets/Leaner.png",
         "cats": [
-          "collab",
           "study"
         ]
       },
