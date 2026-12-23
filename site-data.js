@@ -1385,7 +1385,8 @@ window.SITE_DATA = {
   },
   "timeline": {
     "title": "저의 성장 과정,\n지금도 진행중입니다.",
-    "sub": "총경력 - 5년 10개월",
+    "sub": "총경력 - {career}",
+    "careerExtra": 5,
     "pdf": {
       "label": "이력서. PDF",
       "file": "assets/CV_UI_고주완.pdf",
