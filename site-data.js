@@ -1388,7 +1388,7 @@ window.SITE_DATA = {
     "sub": "총경력 - 5년 10개월",
     "pdf": {
       "label": "이력서. PDF",
-      "file": null,
+      "file": "assets/CV_UI_고주완.pdf",
       "name": "CV_UI_고주완.pdf"
     },
     "pxy": 660,
