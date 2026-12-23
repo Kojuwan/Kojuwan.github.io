@@ -23,6 +23,7 @@ button,input{font:inherit;color:inherit}
 .pill{height:37px;padding:0 20px;border:1.5px solid var(--fg);border-radius:99px;background:none;cursor:pointer;font-size:15px;white-space:nowrap}
 .pill:hover,.pill[aria-pressed=true]{background:var(--fg);color:var(--bg)}
 .card{background:var(--card);border-radius:16px;padding:24px}
+.what{display:flex;align-items:center;gap:8px 16px;flex-wrap:wrap;margin-bottom:16px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
 .tiles b{display:block;font-weight:900;font-size:44px;line-height:1.3}
 .hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
@@ -80,23 +81,24 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   </section>
 
   <div id="dash" hidden>
+    <div class="what"><div class="tabs" id="what" role="group" aria-label="세는 방식"><button class="pill" data-w="view">조회수</button><button class="pill" data-w="visit">방문자</button></div><p class="sub" id="whatT"></p></div>
     <div class="tiles" id="tiles"></div>
     <section class="card">
       <div class="hd"><div><h2 id="title"></h2><p class="sub avg">평균 접속시간 <b id="avg"></b></p></div><div class="tabs" id="tabs" role="group" aria-label="기간 단위">
         <button class="pill" data-m="day">일간</button><button class="pill" data-m="week">주간</button><button class="pill" data-m="month">월간</button></div></div>
       <div class="plot" id="plot"></div><div class="xs" id="xs" aria-hidden="true"></div>
-      <details><summary>표로 보기</summary><table><thead><tr><th>기간</th><th>방문자</th></tr></thead><tbody id="rows"></tbody></table></details>
+      <details><summary>표로 보기</summary><table><thead><tr><th>기간</th><th id="unit"></th></tr></thead><tbody id="rows"></tbody></table></details>
     </section>
     <section class="pj"><h2 id="pjT"></h2><p class="sub">많이 본 순서예요. 묶음 카드는 누르면 첫 번째 프로젝트부터 열려요.</p><ul id="pj"></ul></section>
     <section class="card row"><div class="txt"><h2 id="skipT"></h2><p class="sub">브라우저마다 따로 저장돼요. 휴대폰이나 다른 브라우저에서도 이 페이지에 한 번씩 로그인해 주세요.</p></div><button class="pill" id="skip"></button></section>
-    <div class="foot sub"><p>주간·월간은 하루 방문자를 더한 값이라, 같은 사람이 다른 날 다시 오면 또 세어요.</p><p>평균 접속시간은 화면을 실제로 띄워 둔 시간으로 계산한 어림값이에요. 10분이 넘으면 10분으로 세고, 포트폴리오 시간에는 프로젝트를 본 시간도 들어가요.</p><p>한 주는 월요일부터 시작해요. <span id="at"></span></p></div>
+    <div class="foot sub"><p>방문자의 주간·월간은 하루 방문자를 더한 값이라, 같은 사람이 다른 날 다시 오면 또 세어요.</p><p>평균 접속시간은 화면을 실제로 띄워 둔 시간으로 계산한 어림값이에요. 10분이 넘으면 10분으로 세고, 포트폴리오 시간에는 프로젝트를 본 시간도 들어가요.</p><p>한 주는 월요일부터 시작해요. <span id="at"></span></p></div>
   </div>
 </main>
 <script src="../site-data.js"></script>
 <script>
 (function(){
   var API='https://kojuwan.goatcounter.com/api/v0/stats/',KEY='kjw-admin-key',MODE='kjw-admin-mode',SKIP='skipgc';
-  var $=function(id){return document.getElementById(id)},ls=localStorage,days={},projs={},times={},STEPS=[0,10,20,30,60,90,120,180,300,600],mode=ls.getItem(MODE)||'day';
+  var $=function(id){return document.getElementById(id)},ls=localStorage,days={},projs={},times={},views={},cur={},what=ls.getItem('kjw-admin-what')==='visit'?'visit':'view',STEPS=[0,10,20,30,60,90,120,180,300,600],mode=ls.getItem(MODE)||'day';
   var NAME={day:'최근 30일',week:'최근 12주',month:'최근 12개월'};
   function p2(v){return (v<10?'0':'')+v}
   function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
@@ -104,7 +106,7 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   function today(){return add(new Date(),0)}
   function monday(d){return add(d,-((d.getDay()+6)%7))}
   function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
-  function sum(a,b){var s=0;for(var d=a;d<=b;d=add(d,1))s+=days[iso(d)]||0;return s}
+  function sum(a,b){var s=0;for(var d=a;d<=b;d=add(d,1))s+=cur[iso(d)]||0;return s}
   function buckets(m){var t=today(),o=[],i,a,b;
     if(m==='day')for(i=29;i>=0;i--){a=add(t,-i);o.push({s:md(a),l:a.getFullYear()+'년 '+(a.getMonth()+1)+'월 '+a.getDate()+'일 ('+'일월화수목금토'[a.getDay()]+')',v:sum(a,a)})}
     else if(m==='week')for(i=11;i>=0;i--){a=add(monday(t),-7*i);b=add(a,6);o.push({s:md(a),l:md(a)+' ~ '+md(b),v:sum(a,b)})}
@@ -113,6 +115,9 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   function fmt(v){return v.toLocaleString('ko-KR')}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
   function dayMap(st){var o={};(st||[]).forEach(function(s){o[String(s.day).slice(0,10)]=s.daily||0});return o}
+  function unit(){return what==='view'?'회':'명'}
+  /* 조회수는 나중에 세기 시작했으므로, 그 전 날짜는 방문자 수로 채운다 */
+  function pick(visit,slug){if(what==='visit')return visit||{};var o={},d,w=views[slug]||{};for(d in visit||{})o[d]=visit[d];for(d in w)o[d]=Math.max(o[d]||0,w[d]);return o}
   function since(){var t=today();return mode==='day'?add(t,-29):mode==='week'?add(monday(t),-77):new Date(t.getFullYear(),t.getMonth()-11,1)}
   function inRange(d){var a=iso(since()),b=iso(today()),v=0;for(var x in d||{})if(x>=a&&x<=b)v+=d[x];return v}
   /* 각 초를 넘긴 사람 수로 평균을 어림한다. n: 잰 사람 수, s: 평균 초 */
@@ -121,38 +126,41 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   function one(t){return String(t||'').replace(/\s+/g,' ').trim()}
   function drawProjects(){
     var L=[],seen={},U=$('pj'),W=((window.SITE_DATA||{}).works||{}).items||[];
-    function item(slug,name){seen['project/'+slug]=1;return {name:name,v:inRange((projs['project/'+slug]||{}).days),t:avg(slug)}}
+    function item(slug,name){seen['project/'+slug]=1;return {name:name,v:inRange(pick((projs['project/'+slug]||{}).days,slug)),t:avg(slug)}}
     W.forEach(function(w){var ps=(w.projects||[]).filter(function(p){return p.zip&&p.slug}).map(function(p){return item(p.slug,one(p.label))});if(!ps.length)return;
       /* 묶음: 항상 첫 프로젝트부터 열리므로 가장 큰 수가 카드를 연 사람 수, 시간은 묶음 전체에서 머문 시간 */
       var n=Math.max.apply(null,ps.map(function(p){return p.t.n})),s=ps.reduce(function(a,p){return a+p.t.s*p.t.n},0);
-      L.push({name:one(w.title),img:w.image,crop:w.crop||{},v:Math.max.apply(null,ps.map(function(p){return p.v})),t:{n:n,s:n?s/n:0},subs:ps.length>1?ps:[]})});
+      L.push({name:one(w.title),img:w.image,crop:w.crop||{},v:what==='view'?ps.reduce(function(a,p){return a+p.v},0):Math.max.apply(null,ps.map(function(p){return p.v})),t:{n:n,s:n?s/n:0},subs:ps.length>1?ps:[]})});
     for(var k in projs)if(!seen[k]){var x=item(k.slice(8),one(projs[k].title)||k);x.subs=[];L.push(x)}
     L.sort(function(a,b){return b.v-a.v});
-    $('pjT').textContent=NAME[mode]+' 프로젝트별 방문자';U.textContent='';
+    $('pjT').textContent=NAME[mode]+' 프로젝트별 '+(what==='view'?'조회수':'방문자');U.textContent='';
     L.forEach(function(x){
       var li=el('li','work'),th=el('div','thumb'),info=el('div','info'),nums=el('div','nums');
       if(x.img){var im=el('img'),c=x.crop,pos=(c.x==null?50:c.x)+'% '+(c.y==null?50:c.y)+'%';im.alt='';im.loading='lazy';im.src='../'+x.img;im.style.objectPosition=im.style.transformOrigin=pos;im.style.transform='scale('+Math.max(1,c.z||1)+')';th.append(im)}
-      nums.append(el('span','','방문자'),el('span','','평균 시간'),el('b','',fmt(x.v)+'명'),el('b','',dur(x.t)));
+      nums.append(el('span','',what==='view'?'조회수':'방문자'),el('span','','평균 시간'),el('b','',fmt(x.v)+unit()),el('b','',dur(x.t)));
       info.append(el('h3','',x.name),nums);
-      if(x.subs.length){var ul=el('ul','subs');x.subs.forEach(function(p){var s=el('li','',p.name);s.append(el('span','',fmt(p.v)+'명 · 평균 '+dur(p.t)));ul.append(s)});info.append(ul)}
+      if(x.subs.length){var ul=el('ul','subs');x.subs.forEach(function(p){var s=el('li','',p.name);s.append(el('span','',fmt(p.v)+unit()+' · 평균 '+dur(p.t)));ul.append(s)});info.append(ul)}
       li.append(th,info);U.append(li)});
   }
   function step(max){var s=1;while(s*4<max){s=String(s)[0]==='2'?s*2.5:s*2}return s}
   function msg(t){$('msg').textContent=t||'';$('msg').hidden=!t}
   function draw(){
+    cur=pick(days,'portfolio');$('unit').textContent=what==='view'?'조회수':'방문자';
+    document.querySelectorAll('#what button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.w===what)});
+    $('whatT').textContent=what==='view'?'같은 사람이 다시 들어와도 매번 세요.':'같은 사람이 여러 번 들어와도 한 명으로 세요.';
     var T=$('tiles');T.textContent='';
     [['day','오늘','어제'],['week','이번 주','지난주'],['month','이번 달','지난달']].forEach(function(x){
-      var b=buckets(x[0]),c=el('div','card');c.append(el('span','sub',x[1]),el('b','',fmt(b[b.length-1].v)),el('span','sub',x[2]+' '+fmt(b[b.length-2].v)+'명'));T.append(c)});
+      var b=buckets(x[0]),c=el('div','card');c.append(el('span','sub',x[1]),el('b','',fmt(b[b.length-1].v)),el('span','sub',x[2]+' '+fmt(b[b.length-2].v)+unit()));T.append(c)});
     document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
-    $('title').textContent=NAME[mode]+' 방문자';$('avg').textContent=dur(avg('portfolio'));
+    $('title').textContent=NAME[mode]+(what==='view'?' 조회수':' 방문자');$('avg').textContent=dur(avg('portfolio'));
     var B=buckets(mode),st=step(Math.max.apply(null,B.map(function(b){return b.v}).concat(4))),top=st*4,P=$('plot'),X=$('xs'),R=$('rows');
     P.textContent=X.textContent=R.textContent='';
     [2,4].forEach(function(k){var g=el('div','grid');g.style.bottom=k*25+'%';g.append(el('span','',fmt(st*k)));P.append(g)});
     var bars=el('div','bars'),tip=el('div','tip');tip.hidden=true;
     B.forEach(function(b,i){
-      var c=el('div','col'),bar=el('i');c.tabIndex=0;c.setAttribute('role','img');c.setAttribute('aria-label',b.l+' '+fmt(b.v)+'명');
+      var c=el('div','col'),bar=el('i');c.tabIndex=0;c.setAttribute('role','img');c.setAttribute('aria-label',b.l+' '+fmt(b.v)+unit());
       bar.style.height=b.v/top*100+'%';c.append(bar);
-      function show(){tip.textContent=b.l+' · '+fmt(b.v)+'명';tip.hidden=false;tip.style.bottom='calc('+b.v/top*100+'% + 8px)';
+      function show(){tip.textContent=b.l+' · '+fmt(b.v)+unit();tip.hidden=false;tip.style.bottom='calc('+b.v/top*100+'% + 8px)';
         var x=c.offsetLeft+c.offsetWidth/2-tip.offsetWidth/2;tip.style.left=Math.max(0,Math.min(P.clientWidth-tip.offsetWidth,x))+'px'}
       function hide(){tip.hidden=true}
       c.addEventListener('mouseenter',show);c.addEventListener('focus',show);c.addEventListener('click',show);c.addEventListener('mouseleave',hide);c.addEventListener('blur',hide);
@@ -175,9 +183,9 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
     function hits(got,page){return get('hits?limit=100&'+(got.length?'exclude_paths='+got.map(function(h){return h.path_id}).join(',')+'&':'')).then(json).then(function(j){var g=got.concat(j.hits||[]);return j.more&&(j.hits||[]).length&&page<8?new Promise(function(ok){setTimeout(ok,300)}).then(function(){return hits(g,page+1)}):g})}
     return Promise.all([get('total?path_by_name=true&include_paths=%2F&').then(json),hits([],1)]).then(function(j){
 
-        days=dayMap(j[0].stats);projs={};times={};
+        days=dayMap(j[0].stats);projs={};times={};views={};
         j[1].forEach(function(h){if(!h.event)return;var m=/^time\/(.+)\/(\d+)$/.exec(h.path);
-          if(m)(times[m[1]]=times[m[1]]||{})[m[2]]=dayMap(h.stats);else if(/^project\//.test(h.path))projs[h.path]={title:h.title,days:dayMap(h.stats)}});
+          if(m)(times[m[1]]=times[m[1]]||{})[m[2]]=dayMap(h.stats);else if(/^view\//.test(h.path))views[h.path.slice(5)]=dayMap(h.stats);else if(/^project\//.test(h.path))projs[h.path]={title:h.title,days:dayMap(h.stats)}});
         ls.setItem(KEY,key);if(ls.getItem('kjw-admin-skipset')!=='1'){ls.setItem(SKIP,'t');ls.setItem('kjw-admin-skipset','1')}
         $('key').value='';$('at').textContent='마지막으로 불러온 시각은 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'이에요.';
         msg('');view(true);draw()
@@ -187,8 +195,9 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   }
   $('login').querySelector('form').addEventListener('submit',function(e){e.preventDefault();var k=$('key').value.trim();if(k)load(k)});
   $('tabs').addEventListener('click',function(e){var m=e.target.dataset.m;if(m){mode=m;ls.setItem(MODE,m);draw()}});
+  $('what').addEventListener('click',function(e){var w=e.target.dataset.w;if(w){what=w;ls.setItem('kjw-admin-what',w);draw()}});
   $('reload').addEventListener('click',function(){load(ls.getItem(KEY))});
-  $('logout').addEventListener('click',function(){ls.removeItem(KEY);days={};projs={};times={};view(false);msg('로그아웃했어요. 내 접속 제외 설정은 그대로 남아 있어요.')});
+  $('logout').addEventListener('click',function(){ls.removeItem(KEY);days={};projs={};times={};views={};view(false);msg('로그아웃했어요. 내 접속 제외 설정은 그대로 남아 있어요.')});
   $('skip').addEventListener('click',function(){if(ls.getItem(SKIP)==='t')ls.removeItem(SKIP);else ls.setItem(SKIP,'t');draw()});
   if(!NAME[mode])mode='day';
   addEventListener('resize',function(){var t=document.querySelector('.tip');if(t)t.hidden=true});

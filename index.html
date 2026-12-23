@@ -814,7 +814,7 @@
     loadProj();pop.classList.remove('anim');pop.classList.add('open');void pop.offsetWidth;if(+(S.popup.openAnim==null?1:S.popup.openAnim))pop.classList.add('anim');document.documentElement.style.overflow='hidden';pop.querySelector('.pop-x').focus({preventScroll:true});
   }
   /* 방문자 통계: 프로젝트를 열 때 GoatCounter에 한 번 알린다 (관리자 페이지의 프로젝트별 방문자) */
-  function countProj(p){window.__openProj=p&&p.zip&&p.slug||null;if(env.mode!=='site'||!p||!p.zip||!p.slug)return;try{window.goatcounter.count({event:true,path:'project/'+p.slug,title:(popItem.title+(p.label?' · '+p.label:'')).replace(/\s+/g,' ')})}catch(_){}}
+  function countProj(p){window.__openProj=p&&p.zip&&p.slug||null;if(env.mode!=='site'||!p||!p.zip||!p.slug)return;if(window.__countView)window.__countView(p.slug);try{window.goatcounter.count({event:true,path:'project/'+p.slug,title:(popItem.title+(p.label?' · '+p.label:'')).replace(/\s+/g,' ')})}catch(_){}}
   function loadProj(){
     var pop=root.querySelector('.pop'),fr=pop.querySelector('iframe'),p=(popItem.projects||[])[popIdx];
     [].forEach.call(pop.querySelectorAll('.pop-tabs button'),function(b){b.classList.toggle('on',+b.dataset.tab===popIdx)});
@@ -1057,12 +1057,15 @@ var vw=document.documentElement.clientWidth;for(var j=0;j<tips.length;j++){var t
 var q=0;function later(){clearTimeout(q);q=setTimeout(fit,60)}
 addEventListener('load',later);addEventListener('resize',later);document.addEventListener('click',later,true);if(document.fonts)document.fonts.ready.then(later);later()})();</script>
 <script data-goatcounter="https://kojuwan.goatcounter.com/count" data-goatcounter-settings='{"path":"/"}' async src="https://gc.zgo.at/count.js"></script>
-<script>/* 접속시간: 화면을 보고 있는 시간이 아래 초를 넘을 때마다 GoatCounter에 알린다. 관리자 페이지가 이 기록으로 평균을 낸다 (초 목록은 admin/index.html의 STEPS와 같아야 한다) */
-(function(){var STEPS=[0,10,20,30,60,90,120,180,300,600],acc={},idx={},queue=[],last=performance.now();
+<script>/* 조회수: 사이트나 프로젝트를 열 때마다 중복까지 센다(view/...).
+   접속시간: 화면을 보고 있는 시간이 아래 초를 넘을 때마다 GoatCounter에 알린다. 관리자 페이지가 이 기록으로 평균을 낸다 (초 목록은 admin/index.html의 STEPS와 같아야 한다) */
+(function(){var STEPS=[0,10,20,30,60,90,120,180,300,600],acc={},idx={},queue=['view/portfolio'],last=performance.now();
 function add(k,s){acc[k]=(acc[k]||0)+s;idx[k]=idx[k]||0;while(idx[k]<STEPS.length&&acc[k]>=STEPS[idx[k]])queue.push('time/'+k+'/'+STEPS[idx[k]++])}
-document.addEventListener('visibilitychange',function(){last=performance.now()});
+function send(max){var g=window.goatcounter;if(!g||!g.count)return;for(var i=0;i<max&&queue.length;i++){var p=queue.shift();try{g.count({event:true,path:p,title:p,no_session:p.indexOf('view/')===0})}catch(_){}}}
+window.__countView=function(slug){queue.unshift('view/'+slug)};
+document.addEventListener('visibilitychange',function(){last=performance.now();if(document.visibilityState==='hidden')send(3)});
 setInterval(function(){var now=performance.now(),s=Math.min(2,(now-last)/1000);last=now;if(document.visibilityState!=='visible')return;
 add('portfolio',s);if(window.__openProj&&document.querySelector('.pop.open'))add(window.__openProj,s);
-var g=window.goatcounter;if(!g||!g.count)return;for(var i=0;i<2&&queue.length;i++){var p=queue.shift();try{g.count({event:true,path:p,title:p})}catch(_){}}},1000)})();</script>
+send(2)},1000)})();</script>
 </body>
 </html>
