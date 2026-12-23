@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>방문자 통계</title>
+<style>
+@font-face{font-family:Paperlogy;src:url(../fonts/paperlogy-3light.woff) format('woff');font-weight:300;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(../fonts/paperlogy-5medium.woff) format('woff');font-weight:500;font-display:swap}
+@font-face{font-family:Paperlogy;src:url(../fonts/paperlogy-9black.woff) format('woff');font-weight:900;font-display:swap}
+:root{color-scheme:dark;--bg:#0d0d0e;--card:#1a1a1c;--fg:#f5f0e1;--sub:#9c978c;--line:rgba(245,240,225,.14)}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Paperlogy,"Malgun Gothic",sans-serif;font-weight:500;line-height:1.5}
+main{max-width:960px;margin:0 auto;padding:56px 20px 80px}
+h1{margin:0;font-weight:900;font-size:36px;line-height:1.25}
+h2{margin:0;font-size:18px;font-weight:500}
+p{margin:0}.sub{color:var(--sub);font-size:14px}a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:32px}
+.pill{height:37px;padding:0 20px;border:1.5px solid var(--fg);border-radius:99px;background:none;cursor:pointer;font-size:15px;white-space:nowrap}
+.pill:hover,.pill[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+.card{background:var(--card);border-radius:16px;padding:24px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:16px}
+.tiles b{display:block;font-weight:900;font-size:44px;line-height:1.3}
+.hd{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.tabs{display:flex;gap:8px}
+.plot{position:relative;height:240px;border-bottom:1px solid var(--line);display:flex}
+.grid{position:absolute;left:0;right:0;border-top:1px solid var(--line);pointer-events:none}
+.grid span{position:absolute;left:0;bottom:2px;font-size:12px;color:var(--sub)}
+.bars{display:flex;flex:1;margin-left:36px}
+.col{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 1px;position:relative;outline-offset:-2px}
+.col i{display:block;width:100%;max-width:24px;background:var(--fg);border-radius:4px 4px 0 0}
+.col:hover i,.col:focus i{opacity:.7}
+.tip{position:absolute;bottom:calc(100% + 8px);left:0;padding:8px 12px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}
+.xs{display:flex;margin:8px 0 0 36px;height:20px;font-size:12px;color:var(--sub)}
+.xs span{flex:1;min-width:0;display:flex;justify-content:center;white-space:nowrap}
+details{margin-top:20px}summary{cursor:pointer;font-size:14px;color:var(--sub)}
+table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+th,td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
+.row .txt{flex:1 1 300px}
+.foot{margin-top:24px;display:grid;gap:4px}
+#login{max-width:560px}#login ol{padding-left:20px;margin:16px 0 24px;font-size:15px}#login li{margin:6px 0}
+#login form{display:flex;gap:10px;flex-wrap:wrap}
+#login input{flex:1 1 240px;min-width:0;height:44px;padding:0 14px;border:1px solid var(--sub);border-radius:10px;background:var(--bg)}
+#login .pill{height:44px}
+#msg{margin:0 0 16px;font-size:15px}
+@media (max-width:640px){main{padding-top:36px}h1{font-size:28px}.tiles{gap:8px}.card{padding:18px}.tiles .card{padding:14px}.tiles b{font-size:30px}.tiles .sub{font-size:12px}.plot{height:200px}}
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><div><h1>방문자 통계</h1><p class="sub">kojuwan.github.io</p></div>
+    <div class="tabs" id="acts" hidden><button class="pill" id="reload">새로고침</button><button class="pill" id="logout">로그아웃</button></div></div>
+  <p id="msg" role="status" hidden></p>
+
+  <section id="login" class="card" hidden>
+    <h2>API 키 입력</h2>
+    <ol>
+      <li><a href="https://kojuwan.goatcounter.com/user/api" target="_blank" rel="noopener">GoatCounter의 API 화면</a>을 열고 로그인해요.</li>
+      <li>권한은 통계 읽기(Read statistics)만 켜고 키를 만들어요.</li>
+      <li>만든 키를 아래에 붙여넣어요. 이 브라우저에만 저장돼요.</li>
+    </ol>
+    <form><input id="key" type="password" autocomplete="off" aria-label="API 키" placeholder="API 키" required><button class="pill">통계 보기</button></form>
+  </section>
+
+  <div id="dash" hidden>
+    <div class="tiles" id="tiles"></div>
+    <section class="card">
+      <div class="hd"><h2 id="title"></h2><div class="tabs" id="tabs" role="group" aria-label="기간 단위">
+        <button class="pill" data-m="day">일간</button><button class="pill" data-m="week">주간</button><button class="pill" data-m="month">월간</button></div></div>
+      <div class="plot" id="plot"></div><div class="xs" id="xs" aria-hidden="true"></div>
+      <details><summary>표로 보기</summary><table><thead><tr><th>기간</th><th>방문자</th></tr></thead><tbody id="rows"></tbody></table></details>
+    </section>
+    <section class="card row"><div class="txt"><h2 id="skipT"></h2><p class="sub">브라우저마다 따로 저장돼요. 휴대폰이나 다른 브라우저에서도 이 페이지에 한 번씩 로그인해 주세요.</p></div><button class="pill" id="skip"></button></section>
+    <div class="foot sub"><p>주간·월간은 하루 방문자를 더한 값이라, 같은 사람이 다른 날 다시 오면 또 세어요.</p><p>한 주는 월요일부터 시작해요. <span id="at"></span></p></div>
+  </div>
+</main>
+<script>
+(function(){
+  var API='https://kojuwan.goatcounter.com/api/v0/stats/total',KEY='kjw-admin-key',MODE='kjw-admin-mode',SKIP='skipgc';
+  var $=function(id){return document.getElementById(id)},ls=localStorage,days={},mode=ls.getItem(MODE)||'day';
+  var NAME={day:'최근 30일',week:'최근 12주',month:'최근 12개월'};
+  function p2(v){return (v<10?'0':'')+v}
+  function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
+  function add(d,k){return new Date(d.getFullYear(),d.getMonth(),d.getDate()+k)}
+  function today(){return add(new Date(),0)}
+  function monday(d){return add(d,-((d.getDay()+6)%7))}
+  function md(d){return (d.getMonth()+1)+'/'+d.getDate()}
+  function sum(a,b){var s=0;for(var d=a;d<=b;d=add(d,1))s+=days[iso(d)]||0;return s}
+  function buckets(m){var t=today(),o=[],i,a,b;
+    if(m==='day')for(i=29;i>=0;i--){a=add(t,-i);o.push({s:md(a),l:a.getFullYear()+'년 '+(a.getMonth()+1)+'월 '+a.getDate()+'일 ('+'일월화수목금토'[a.getDay()]+')',v:sum(a,a)})}
+    else if(m==='week')for(i=11;i>=0;i--){a=add(monday(t),-7*i);b=add(a,6);o.push({s:md(a),l:md(a)+' ~ '+md(b),v:sum(a,b)})}
+    else for(i=11;i>=0;i--){a=new Date(t.getFullYear(),t.getMonth()-i,1);b=new Date(t.getFullYear(),t.getMonth()-i+1,0);o.push({s:(a.getMonth()+1)+'월',l:a.getFullYear()+'년 '+(a.getMonth()+1)+'월',v:sum(a,b)})}
+    return o}
+  function fmt(v){return v.toLocaleString('ko-KR')}
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function step(max){var s=1;while(s*4<max){s=String(s)[0]==='2'?s*2.5:s*2}return s}
+  function msg(t){$('msg').textContent=t||'';$('msg').hidden=!t}
+  function draw(){
+    var T=$('tiles');T.textContent='';
+    [['day','오늘','어제'],['week','이번 주','지난주'],['month','이번 달','지난달']].forEach(function(x){
+      var b=buckets(x[0]),c=el('div','card');c.append(el('span','sub',x[1]),el('b','',fmt(b[b.length-1].v)),el('span','sub',x[2]+' '+fmt(b[b.length-2].v)+'명'));T.append(c)});
+    document.querySelectorAll('#tabs button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.m===mode)});
+    $('title').textContent=NAME[mode]+' 방문자';
+    var B=buckets(mode),st=step(Math.max.apply(null,B.map(function(b){return b.v}).concat(4))),top=st*4,P=$('plot'),X=$('xs'),R=$('rows');
+    P.textContent=X.textContent=R.textContent='';
+    [2,4].forEach(function(k){var g=el('div','grid');g.style.bottom=k*25+'%';g.append(el('span','',fmt(st*k)));P.append(g)});
+    var bars=el('div','bars'),tip=el('div','tip');tip.hidden=true;
+    B.forEach(function(b,i){
+      var c=el('div','col'),bar=el('i');c.tabIndex=0;c.setAttribute('role','img');c.setAttribute('aria-label',b.l+' '+fmt(b.v)+'명');
+      bar.style.height=b.v/top*100+'%';c.append(bar);
+      function show(){tip.textContent=b.l+' · '+fmt(b.v)+'명';tip.hidden=false;tip.style.bottom='calc('+b.v/top*100+'% + 8px)';
+        var x=c.offsetLeft+c.offsetWidth/2-tip.offsetWidth/2;tip.style.left=Math.max(0,Math.min(P.clientWidth-tip.offsetWidth,x))+'px'}
+      function hide(){tip.hidden=true}
+      c.addEventListener('mouseenter',show);c.addEventListener('focus',show);c.addEventListener('click',show);c.addEventListener('mouseleave',hide);c.addEventListener('blur',hide);
+      bars.append(c);
+      var every=mode==='day'?7:mode==='week'?3:2;X.append(el('span','',(B.length-1-i)%every===0?b.s:''));
+      var tr=el('tr');tr.append(el('td','',b.l),el('td','',fmt(b.v)));R.prepend(tr)});
+    P.append(bars,tip);
+    var off=ls.getItem(SKIP)==='t';$('skipT').textContent=off?'이 브라우저의 접속은 세지 않아요':'이 브라우저의 접속도 세고 있어요';$('skip').textContent=off?'다시 세기':'세지 않기';
+  }
+  function view(on){$('login').hidden=on;$('dash').hidden=!on;$('acts').hidden=!on}
+  function load(key){
+    var t=today(),a=new Date(t.getFullYear(),t.getMonth()-11,1),z=new Date(+add(t,1)-1000),f=function(d){return d.toISOString().slice(0,19)+'Z'};
+    msg('불러오는 중이에요.');
+    return fetch(API+'?start='+f(a)+'&end='+f(z),{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'}}).then(function(r){
+      if(r.status===401||r.status===403){ls.removeItem(KEY);view(false);msg('키가 맞지 않거나 통계 읽기 권한이 없어요. 키를 다시 확인해 주세요.');return}
+      if(!r.ok)throw new Error(r.status);
+      return r.json().then(function(j){
+        days={};(j.stats||[]).forEach(function(s){days[String(s.day).slice(0,10)]=s.daily||0});
+        ls.setItem(KEY,key);if(ls.getItem('kjw-admin-skipset')!=='1'){ls.setItem(SKIP,'t');ls.setItem('kjw-admin-skipset','1')}
+        $('key').value='';$('at').textContent='마지막으로 불러온 시각은 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'이에요.';
+        msg('');view(true);draw()})
+    }).catch(function(){if($('dash').hidden)view(false);msg('통계를 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요.')})
+  }
+  $('login').querySelector('form').addEventListener('submit',function(e){e.preventDefault();var k=$('key').value.trim();if(k)load(k)});
+  $('tabs').addEventListener('click',function(e){var m=e.target.dataset.m;if(m){mode=m;ls.setItem(MODE,m);draw()}});
+  $('reload').addEventListener('click',function(){load(ls.getItem(KEY))});
+  $('logout').addEventListener('click',function(){ls.removeItem(KEY);days={};view(false);msg('로그아웃했어요. 내 접속 제외 설정은 그대로 남아 있어요.')});
+  $('skip').addEventListener('click',function(){if(ls.getItem(SKIP)==='t')ls.removeItem(SKIP);else ls.setItem(SKIP,'t');draw()});
+  if(!NAME[mode])mode='day';
+  var k=ls.getItem(KEY);if(k)load(k);else view(false);
+})();
+</script>
+</body>
+</html>

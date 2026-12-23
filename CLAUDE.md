@@ -8,6 +8,7 @@
 - `projects/workN/`, `projects/workN-M/` — Works 카드를 누르면 뜨는 프로젝트 페이지(프로젝트 페이지 편집기에서 내보낸 결과물). 묶음 카드는 -1, -2 …
 - `fonts/` — 페이퍼로지 글꼴.
 - `index.html` — 화면과 동작 코드. 사용자가 명시적으로 요청하지 않으면 고치지 않는다.
+- `admin/index.html` — 관리자용 방문자 통계 페이지(GoatCounter, kojuwan.goatcounter.com). 집계 코드는 `index.html` 맨 끝의 `data-goatcounter` 줄이다. 사이트를 새로 내보내 덮어써도 둘 다 남겨 둔다. API 키는 절대 파일에 적지 않는다.
 - `.nojekyll` — 지우지 않는다.
 
 ## 수정 규칙
