@@ -813,9 +813,12 @@
     var td=n(S.popup.tabDelay,.25),ts=n(S.popup.tabStagger,.08);[].forEach.call(tabs.children,function(b,i){b.style.animationDelay=(td+i*ts).toFixed(3)+'s'});
     loadProj();pop.classList.remove('anim');pop.classList.add('open');void pop.offsetWidth;if(+(S.popup.openAnim==null?1:S.popup.openAnim))pop.classList.add('anim');document.documentElement.style.overflow='hidden';pop.querySelector('.pop-x').focus({preventScroll:true});
   }
+  /* 방문자 통계: 프로젝트를 열 때 GoatCounter에 한 번 알린다 (관리자 페이지의 프로젝트별 방문자) */
+  function countProj(p){if(env.mode!=='site'||!p||!p.zip||!p.slug)return;try{window.goatcounter.count({event:true,path:'project/'+p.slug,title:(popItem.title+(p.label?' · '+p.label:'')).replace(/\s+/g,' ')})}catch(_){}}
   function loadProj(){
     var pop=root.querySelector('.pop'),fr=pop.querySelector('iframe'),p=(popItem.projects||[])[popIdx];
     [].forEach.call(pop.querySelectorAll('.pop-tabs button'),function(b){b.classList.toggle('on',+b.dataset.tab===popIdx)});
+    countProj(p);
     var box=pop.querySelector('.pop-box'),old=box.querySelector('.pop-empty');if(old)old.remove();fr.style.display='';
     if(!p||!p.zip){fr.style.display='none';box.insertAdjacentHTML('beforeend','<div class="pop-empty">이 프로젝트에 아직 페이지 ZIP이 없어요.</div>');return}
     if(env.mode==='site'&&env.projHTML){var tk=popItem.id+':'+popIdx;fr.removeAttribute('src');fr.srcdoc='<body style="background:#111"></body>';env.projHTML(popItem,p).then(function(h){if(popItem&&popItem.id+':'+popIdx===tk)fr.srcdoc=noBar(h)},function(){fr.srcdoc='<body style="background:#111;color:#777;font:15px sans-serif;padding:40px">페이지를 열지 못했어요.</body>'})}

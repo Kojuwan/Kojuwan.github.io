@@ -34,7 +34,7 @@ button,input{font:inherit;color:inherit}
 .col{flex:1;min-width:0;height:100%;display:flex;align-items:flex-end;justify-content:center;padding:0 1px;position:relative;outline-offset:-2px}
 .col i{display:block;width:100%;max-width:24px;background:var(--fg);border-radius:4px 4px 0 0}
 .col:hover i,.col:focus i{opacity:.7}
-.tip{position:absolute;bottom:calc(100% + 8px);left:0;padding:8px 12px;border-radius:8px;background:var(--fg);color:var(--bg);font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}
+.tip{position:absolute;bottom:calc(100% + 8px);left:0;padding:8px 12px;border:1px solid var(--sub);border-radius:8px;background:var(--bg);color:var(--fg);font-size:13px;white-space:nowrap;pointer-events:none;z-index:2}
 .xs{display:flex;margin:8px 0 0 36px;height:20px;font-size:12px;color:var(--sub)}
 .xs span{flex:1;min-width:0;display:flex;justify-content:center;white-space:nowrap}
 details{margin-top:20px}summary{cursor:pointer;font-size:14px;color:var(--sub)}
@@ -43,6 +43,7 @@ th,td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-wei
 th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 .row{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:16px}
 .row .txt{flex:1 1 300px}
+.pj{margin-top:16px}.pj ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:14px}.pj li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;font-size:15px}.pj li b{font-weight:500;font-variant-numeric:tabular-nums}.pj li i{grid-column:1/-1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}.pj li i:before{content:"";display:block;height:100%;width:var(--w);border-radius:4px;background:var(--fg)}
 .foot{margin-top:24px;display:grid;gap:4px}
 #login{max-width:560px}#login ol{padding-left:20px;margin:16px 0 24px;font-size:15px}#login li{margin:6px 0}
 #login form{display:flex;gap:10px;flex-wrap:wrap}
@@ -76,14 +77,16 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
       <div class="plot" id="plot"></div><div class="xs" id="xs" aria-hidden="true"></div>
       <details><summary>표로 보기</summary><table><thead><tr><th>기간</th><th>방문자</th></tr></thead><tbody id="rows"></tbody></table></details>
     </section>
+    <section class="card pj"><h2 id="pjT"></h2><p class="sub">프로젝트를 열어 본 방문자 수예요. 묶음 카드를 누르면 첫 번째 프로젝트부터 열려서 첫 번째 숫자가 더 크게 나와요.</p><ul id="pj"></ul></section>
     <section class="card row"><div class="txt"><h2 id="skipT"></h2><p class="sub">브라우저마다 따로 저장돼요. 휴대폰이나 다른 브라우저에서도 이 페이지에 한 번씩 로그인해 주세요.</p></div><button class="pill" id="skip"></button></section>
     <div class="foot sub"><p>주간·월간은 하루 방문자를 더한 값이라, 같은 사람이 다른 날 다시 오면 또 세어요.</p><p>한 주는 월요일부터 시작해요. <span id="at"></span></p></div>
   </div>
 </main>
+<script src="../site-data.js"></script>
 <script>
 (function(){
-  var API='https://kojuwan.goatcounter.com/api/v0/stats/total',KEY='kjw-admin-key',MODE='kjw-admin-mode',SKIP='skipgc';
-  var $=function(id){return document.getElementById(id)},ls=localStorage,days={},mode=ls.getItem(MODE)||'day';
+  var API='https://kojuwan.goatcounter.com/api/v0/stats/',KEY='kjw-admin-key',MODE='kjw-admin-mode',SKIP='skipgc';
+  var $=function(id){return document.getElementById(id)},ls=localStorage,days={},projs={},mode=ls.getItem(MODE)||'day';
   var NAME={day:'최근 30일',week:'최근 12주',month:'최근 12개월'};
   function p2(v){return (v<10?'0':'')+v}
   function iso(d){return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())}
@@ -99,6 +102,17 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
     return o}
   function fmt(v){return v.toLocaleString('ko-KR')}
   function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  function dayMap(st){var o={};(st||[]).forEach(function(s){o[String(s.day).slice(0,10)]=s.daily||0});return o}
+  function drawProjects(){
+    var t=today(),from=mode==='day'?add(t,-29):mode==='week'?add(monday(t),-77):new Date(t.getFullYear(),t.getMonth()-11,1),L=[],seen={},U=$('pj');
+    function push(k,name){if(seen[k])return;seen[k]=1;var d=(projs[k]||{}).days||{},v=0;for(var x in d)if(x>=iso(from)&&x<=iso(t))v+=d[x];L.push({name:name,v:v})}
+    var W=((window.SITE_DATA||{}).works||{}).items||[];
+    W.forEach(function(w){(w.projects||[]).forEach(function(p){if(p.zip&&p.slug)push('project/'+p.slug,(w.title+(p.label?' · '+p.label:'')).replace(/\s+/g,' '))})});
+    for(var k in projs)push(k,projs[k].title||k);
+    L.sort(function(a,b){return b.v-a.v});var max=Math.max.apply(null,L.map(function(x){return x.v}).concat(1));
+    $('pjT').textContent=NAME[mode]+' 프로젝트별 방문자';U.textContent='';
+    L.forEach(function(x){var li=el('li'),bar=el('i');bar.style.setProperty('--w',x.v/max*100+'%');li.append(el('span','',x.name),el('b','',fmt(x.v)+'명'),bar);U.append(li)});
+  }
   function step(max){var s=1;while(s*4<max){s=String(s)[0]==='2'?s*2.5:s*2}return s}
   function msg(t){$('msg').textContent=t||'';$('msg').hidden=!t}
   function draw(){
@@ -122,17 +136,21 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
       var every=mode==='day'?7:mode==='week'?3:2;X.append(el('span','',(B.length-1-i)%every===0?b.s:''));
       var tr=el('tr');tr.append(el('td','',b.l),el('td','',fmt(b.v)));R.prepend(tr)});
     P.append(bars,tip);
+    drawProjects();
     var off=ls.getItem(SKIP)==='t';$('skipT').textContent=off?'이 브라우저의 접속은 세지 않아요':'이 브라우저의 접속도 세고 있어요';$('skip').textContent=off?'다시 세기':'세지 않기';
   }
   function view(on){$('login').hidden=on;$('dash').hidden=!on;$('acts').hidden=!on}
   function load(key){
     var t=today(),a=new Date(t.getFullYear(),t.getMonth()-11,1),z=new Date(+add(t,1)-1000),f=function(d){return d.toISOString().slice(0,19)+'Z'};
     msg('불러오는 중이에요.');
-    return fetch(API+'?start='+f(a)+'&end='+f(z),{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'}}).then(function(r){
+    var q='start='+f(a)+'&end='+f(z),get=function(u){return fetch(API+u+q,{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'}})};
+    /* 방문자 수는 메인 페이지(/)만, 프로젝트는 따로 센다 */
+    return Promise.all([get('total?path_by_name=true&include_paths=%2F&'),get('hits?limit=100&')]).then(function(rs){
+      var r=rs.filter(function(x){return !x.ok})[0]||rs[0];
       if(r.status===401||r.status===403){ls.removeItem(KEY);view(false);msg('키가 맞지 않거나 통계 읽기 권한이 없어요. 키를 다시 확인해 주세요.');return}
       if(!r.ok)throw new Error(r.status);
-      return r.json().then(function(j){
-        days={};(j.stats||[]).forEach(function(s){days[String(s.day).slice(0,10)]=s.daily||0});
+      return Promise.all(rs.map(function(x){return x.json()})).then(function(j){
+        days=dayMap(j[0].stats);projs={};(j[1].hits||[]).forEach(function(h){if(h.event&&/^project\//.test(h.path))projs[h.path]={title:h.title,days:dayMap(h.stats)}});
         ls.setItem(KEY,key);if(ls.getItem('kjw-admin-skipset')!=='1'){ls.setItem(SKIP,'t');ls.setItem('kjw-admin-skipset','1')}
         $('key').value='';$('at').textContent='마지막으로 불러온 시각은 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'이에요.';
         msg('');view(true);draw()})
@@ -141,9 +159,10 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
   $('login').querySelector('form').addEventListener('submit',function(e){e.preventDefault();var k=$('key').value.trim();if(k)load(k)});
   $('tabs').addEventListener('click',function(e){var m=e.target.dataset.m;if(m){mode=m;ls.setItem(MODE,m);draw()}});
   $('reload').addEventListener('click',function(){load(ls.getItem(KEY))});
-  $('logout').addEventListener('click',function(){ls.removeItem(KEY);days={};view(false);msg('로그아웃했어요. 내 접속 제외 설정은 그대로 남아 있어요.')});
+  $('logout').addEventListener('click',function(){ls.removeItem(KEY);days={};projs={};view(false);msg('로그아웃했어요. 내 접속 제외 설정은 그대로 남아 있어요.')});
   $('skip').addEventListener('click',function(){if(ls.getItem(SKIP)==='t')ls.removeItem(SKIP);else ls.setItem(SKIP,'t');draw()});
   if(!NAME[mode])mode='day';
+  addEventListener('resize',function(){var t=document.querySelector('.tip');if(t)t.hidden=true});
   var k=ls.getItem(KEY);if(k)load(k);else view(false);
 })();
 </script>
