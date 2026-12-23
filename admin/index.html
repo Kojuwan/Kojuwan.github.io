@@ -66,7 +66,7 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
 </head>
 <body>
 <main>
-  <div class="top"><div><h1>방문자 통계</h1><p class="sub">kojuwan.github.io</p></div>
+  <div class="top"><div><h1>방문자 통계</h1><p class="sub">kojuwan.github.io <span id="at"></span></p></div>
     <div class="tabs" id="acts" hidden><button class="pill" id="reload">새로고침</button><button class="pill" id="logout">로그아웃</button></div></div>
   <p id="msg" role="status" hidden></p>
 
@@ -91,7 +91,7 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
     </section>
     <section class="pj"><h2 id="pjT"></h2><p class="sub">많이 본 순서예요. 묶음 카드는 누르면 첫 번째 프로젝트부터 열려요.</p><ul id="pj"></ul></section>
     <section class="card row"><div class="txt"><h2 id="skipT"></h2><p class="sub">브라우저마다 따로 저장돼요. 휴대폰이나 다른 브라우저에서도 이 페이지에 한 번씩 로그인해 주세요.</p></div><button class="pill" id="skip"></button></section>
-    <div class="foot sub"><p>방문자의 주간·월간은 하루 방문자를 더한 값이라, 같은 사람이 다른 날 다시 오면 또 세어요.</p><p>평균 접속시간은 화면을 실제로 띄워 둔 시간으로 계산한 어림값이에요. 10분이 넘으면 10분으로 세고, 포트폴리오 시간에는 프로젝트를 본 시간도 들어가요.</p><p>한 주는 월요일부터 시작해요. <span id="at"></span></p></div>
+    <div class="foot sub"><p>방문자의 주간·월간은 하루 방문자를 더한 값이라, 같은 사람이 다른 날 다시 오면 또 세어요.</p><p>평균 접속시간은 화면을 실제로 띄워 둔 시간으로 계산한 어림값이에요. 10분이 넘으면 10분으로 세고, 포트폴리오 시간에는 프로젝트를 본 시간도 들어가요.</p><p>한 주는 월요일부터 시작해요.</p></div>
   </div>
 </main>
 <script src="../site-data.js"></script>
@@ -172,9 +172,12 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
     var off=ls.getItem(SKIP)==='t';$('skipT').textContent=off?'이 브라우저의 접속은 세지 않아요':'이 브라우저의 접속도 세고 있어요';$('skip').textContent=off?'다시 세기':'세지 않기';
   }
   function view(on){$('login').hidden=on;$('dash').hidden=!on;$('acts').hidden=!on}
-  function load(key){
+  /* quiet: 자동 갱신. 화면을 건드리지 않고 받아서, 숫자가 달라졌을 때만 다시 그린다 */
+  var EVERY=60000,busy=false,lastTry=0,sig='';
+  function load(key,quiet){
+    if(busy)return;busy=true;lastTry=Date.now();
     var t=today(),a=new Date(t.getFullYear(),t.getMonth()-11,1),z=new Date(+add(t,1)-1000),f=function(d){return d.toISOString().slice(0,19)+'Z'};
-    msg('불러오는 중이에요.');
+    if(!quiet)msg('불러오는 중이에요.');
     var q='start='+f(a)+'&end='+f(z),get=function(u){return fetch(API+u+q,{headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'}})};
     /* 방문자 수는 메인 페이지(/)만, 프로젝트는 따로 센다 */
     function Bad(st){this.status=st}
@@ -182,22 +185,25 @@ th:last-child,td:last-child{text-align:right;font-variant-numeric:tabular-nums}
     /* 기록은 한 번에 100줄까지라 남은 줄이 있으면 이어서 받는다 */
     function hits(got,page){return get('hits?limit=100&'+(got.length?'exclude_paths='+got.map(function(h){return h.path_id}).join(',')+'&':'')).then(json).then(function(j){var g=got.concat(j.hits||[]);return j.more&&(j.hits||[]).length&&page<8?new Promise(function(ok){setTimeout(ok,300)}).then(function(){return hits(g,page+1)}):g})}
     return Promise.all([get('total?path_by_name=true&include_paths=%2F&').then(json),hits([],1)]).then(function(j){
-
+        if(ls.getItem(KEY)!==key&&quiet)return;
         days=dayMap(j[0].stats);projs={};times={};views={};
         j[1].forEach(function(h){if(!h.event)return;var m=/^time\/(.+)\/(\d+)$/.exec(h.path);
           if(m)(times[m[1]]=times[m[1]]||{})[m[2]]=dayMap(h.stats);else if(/^view\//.test(h.path))views[h.path.slice(5)]=dayMap(h.stats);else if(/^project\//.test(h.path))projs[h.path]={title:h.title,days:dayMap(h.stats)}});
         ls.setItem(KEY,key);if(ls.getItem('kjw-admin-skipset')!=='1'){ls.setItem(SKIP,'t');ls.setItem('kjw-admin-skipset','1')}
-        $('key').value='';$('at').textContent='마지막으로 불러온 시각은 '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+'이에요.';
-        msg('');view(true);draw()
+        $('key').value='';$('at').textContent='· '+new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'})+' 기준, 1분마다 자동 갱신';
+        msg('');view(true);
+        var now=iso(today())+JSON.stringify([days,projs,times,views]);if(!quiet||now!==sig)draw();sig=now
     }).catch(function(e){
       if(e&&(e.status===401||e.status===403)){ls.removeItem(KEY);view(false);msg('키가 맞지 않거나 통계 읽기 권한이 없어요. 키를 다시 확인해 주세요.');return}
-      if($('dash').hidden)view(false);msg('통계를 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요.')})
+      if($('dash').hidden)view(false);msg('통계를 불러오지 못했어요. 인터넷 연결을 확인하고 잠시 뒤 다시 시도해 주세요.')}).then(function(){busy=false})
   }
+  function auto(){var k=ls.getItem(KEY);if(k&&!$('dash').hidden&&document.visibilityState==='visible'&&Date.now()-lastTry>=EVERY)load(k,true)}
+  setInterval(auto,5000);document.addEventListener('visibilitychange',auto);
   $('login').querySelector('form').addEventListener('submit',function(e){e.preventDefault();var k=$('key').value.trim();if(k)load(k)});
   $('tabs').addEventListener('click',function(e){var m=e.target.dataset.m;if(m){mode=m;ls.setItem(MODE,m);draw()}});
   $('what').addEventListener('click',function(e){var w=e.target.dataset.w;if(w){what=w;ls.setItem('kjw-admin-what',w);draw()}});
   $('reload').addEventListener('click',function(){load(ls.getItem(KEY))});
-  $('logout').addEventListener('click',function(){ls.removeItem(KEY);days={};projs={};times={};views={};view(false);msg('로그아웃했어요. 내 접속 제외 설정은 그대로 남아 있어요.')});
+  $('logout').addEventListener('click',function(){ls.removeItem(KEY);days={};projs={};times={};views={};$('at').textContent='';view(false);msg('로그아웃했어요. 내 접속 제외 설정은 그대로 남아 있어요.')});
   $('skip').addEventListener('click',function(){if(ls.getItem(SKIP)==='t')ls.removeItem(SKIP);else ls.setItem(SKIP,'t');draw()});
   if(!NAME[mode])mode='day';
   addEventListener('resize',function(){var t=document.querySelector('.tip');if(t)t.hidden=true});
